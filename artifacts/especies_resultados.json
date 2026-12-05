@@ -1,0 +1,1945 @@
+{
+  "n": 1537,
+  "n_train": 1249,
+  "n_test": 288,
+  "n_species": 20,
+  "n_users": 480,
+  "classes": [
+    "Apis mellifera",
+    "Argiope argentata",
+    "Austrocylindropuntia subulata",
+    "Cathartes aura",
+    "Columba livia",
+    "Columbina cruziana",
+    "Coragyps atratus",
+    "Dives warczewiczi",
+    "Larosterna inca",
+    "Larus belcheri",
+    "Mimus longicaudatus",
+    "Nannopterum brasilianum",
+    "Nycticorax nycticorax",
+    "Passer domesticus",
+    "Pyrocephalus rubinus",
+    "Sicalis flaveola",
+    "Tyrannus melancholicus",
+    "Zenaida auriculata",
+    "Zenaida meloda",
+    "Zonotrichia capensis"
+  ],
+  "common_names": {
+    "Zenaida meloda": "West Peruvian Dove",
+    "Columba livia": "Rock Pigeon",
+    "Zonotrichia capensis": "Rufous-collared Sparrow",
+    "Apis mellifera": "Western Honey Bee",
+    "Pyrocephalus rubinus": "Vermilion Flycatcher",
+    "Coragyps atratus": "Black Vulture",
+    "Passer domesticus": "House Sparrow",
+    "Sicalis flaveola": "Saffron Finch",
+    "Columbina cruziana": "Croaking Ground Dove",
+    "Nannopterum brasilianum": "Neotropic Cormorant",
+    "Mimus longicaudatus": "Long-tailed Mockingbird",
+    "Argiope argentata": "Silver Garden Orbweaver",
+    "Larus belcheri": "Belcher's Gull",
+    "Tyrannus melancholicus": "Tropical Kingbird",
+    "Zenaida auriculata": "Eared Dove",
+    "Larosterna inca": "Inca Tern",
+    "Dives warczewiczi": "Scrub Blackbird",
+    "Cathartes aura": "Turkey Vulture",
+    "Austrocylindropuntia subulata": "Eve's Needle Cactus",
+    "Nycticorax nycticorax": "Black-crowned Night Heron"
+  },
+  "best": "Fusión multimodal",
+  "deploy": "Fusión multimodal",
+  "test": [
+    {
+      "modelo": "Fusión multimodal",
+      "accuracy": 0.8506944444444444,
+      "acc_ci_low": 0.8049302369206712,
+      "acc_ci_high": 0.887226390915087,
+      "f1_macro": 0.8439897455397931,
+      "f1_ci_low": 0.7821175874727545,
+      "f1_ci_high": 0.8830430747193555,
+      "top3": 0.9236111111111112,
+      "top5": 0.9479166666666666,
+      "kappa": 0.8422098771724174,
+      "mcc": 0.8426715626820457,
+      "cv_f1_media": 0.7384714465968937,
+      "cv_f1_sd": 0.049124015794289703
+    },
+    {
+      "modelo": "Ensemble",
+      "accuracy": 0.84375,
+      "acc_ci_low": 0.7973229292426671,
+      "acc_ci_high": 0.8811276267547594,
+      "f1_macro": 0.8194631266161542,
+      "f1_ci_low": 0.7621922026238813,
+      "f1_ci_high": 0.8654637179378115,
+      "top3": 0.9131944444444444,
+      "top5": 0.9444444444444444,
+      "kappa": 0.8349128706817487,
+      "mcc": 0.8354449914988783,
+      "cv_f1_media": 0.7453179901325484,
+      "cv_f1_sd": 0.04717763691589244
+    },
+    {
+      "modelo": "EfficientNet-B0",
+      "accuracy": 0.7986111111111112,
+      "acc_ci_low": 0.748502136064248,
+      "acc_ci_high": 0.8408589529840217,
+      "f1_macro": 0.7835682790098065,
+      "f1_ci_low": 0.7266639081559599,
+      "f1_ci_high": 0.8265953209123633,
+      "top3": 0.9027777777777778,
+      "top5": 0.9375,
+      "kappa": 0.7873077314861974,
+      "mcc": 0.7879398793222402,
+      "cv_f1_media": 0.7176053135773917,
+      "cv_f1_sd": 0.036589073059051735
+    },
+    {
+      "modelo": "ResNet50",
+      "accuracy": 0.7673611111111112,
+      "acc_ci_low": 0.7152395464286257,
+      "acc_ci_high": 0.8124442193471505,
+      "f1_macro": 0.7278801861552909,
+      "f1_ci_low": 0.674558915686426,
+      "f1_ci_high": 0.7708412964748499,
+      "top3": 0.8888888888888888,
+      "top5": 0.9444444444444444,
+      "kappa": 0.7543006302922264,
+      "mcc": 0.7551756689266855,
+      "cv_f1_media": 0.7006987212869736,
+      "cv_f1_sd": 0.04057232342996801
+    }
+  ],
+  "cv_f1": {
+    "ResNet50": [
+      0.6871193077930222,
+      0.7427618613393152,
+      0.7178023433121024,
+      0.637290342574863,
+      0.7185197514155659
+    ],
+    "EfficientNet-B0": [
+      0.7266146626901673,
+      0.7325654603947547,
+      0.7449971291851087,
+      0.6533191984709681,
+      0.7305301171459593
+    ],
+    "Ensemble": [
+      0.7300374194770746,
+      0.7887808371855025,
+      0.7802893527374551,
+      0.6715320749036571,
+      0.7559502663590528
+    ],
+    "Fusión multimodal": [
+      0.7253222483599289,
+      0.7650555027198029,
+      0.788005660813611,
+      0.6604204426850585,
+      0.7535533784060672
+    ]
+  },
+  "cv_acc": {
+    "ResNet50": [
+      0.7006578947368421,
+      0.7660550458715596,
+      0.7557603686635944,
+      0.6515151515151515,
+      0.7398373983739838
+    ],
+    "EfficientNet-B0": [
+      0.7335526315789473,
+      0.7660550458715596,
+      0.7972350230414746,
+      0.6856060606060606,
+      0.7439024390243902
+    ],
+    "Ensemble": [
+      0.7368421052631579,
+      0.8165137614678899,
+      0.8248847926267281,
+      0.7007575757575758,
+      0.7804878048780488
+    ],
+    "Fusión multimodal": [
+      0.7368421052631579,
+      0.8027522935779816,
+      0.8202764976958525,
+      0.6931818181818182,
+      0.7804878048780488
+    ]
+  },
+  "friedman": {
+    "test": "Friedman",
+    "statistic": 11.64,
+    "p_value": 0.008723836058328945,
+    "decision": "Se rechaza H0",
+    "k_modelos": 4,
+    "n_folds": 5,
+    "rangos_promedio": {
+      "Ensemble": 1.2,
+      "Fusión multimodal": 2.0,
+      "EfficientNet-B0": 3.0,
+      "ResNet50": 3.8
+    },
+    "cd_nemenyi": 2.0976056585788987,
+    "posthoc": [
+      {
+        "modelo_a": "ResNet50",
+        "modelo_b": "EfficientNet-B0",
+        "dif_rango": 0.7999999999999998,
+        "p_nemenyi": 0.7609939136837826,
+        "significativo": false
+      },
+      {
+        "modelo_a": "ResNet50",
+        "modelo_b": "Ensemble",
+        "dif_rango": 2.5999999999999996,
+        "p_nemenyi": 0.007912809155711797,
+        "significativo": true
+      },
+      {
+        "modelo_a": "ResNet50",
+        "modelo_b": "Fusión multimodal",
+        "dif_rango": 1.7999999999999998,
+        "p_nemenyi": 0.12194324064917728,
+        "significativo": false
+      },
+      {
+        "modelo_a": "EfficientNet-B0",
+        "modelo_b": "Ensemble",
+        "dif_rango": 1.8,
+        "p_nemenyi": 0.12194324064917705,
+        "significativo": false
+      },
+      {
+        "modelo_a": "EfficientNet-B0",
+        "modelo_b": "Fusión multimodal",
+        "dif_rango": 1.0,
+        "p_nemenyi": 0.6110608111463284,
+        "significativo": false
+      },
+      {
+        "modelo_a": "Ensemble",
+        "modelo_b": "Fusión multimodal",
+        "dif_rango": 0.8,
+        "p_nemenyi": 0.7609939136837823,
+        "significativo": false
+      }
+    ],
+    "h0": "Todos los modelos tienen el mismo rendimiento mediano entre folds"
+  },
+  "pairwise_cv": [
+    {
+      "modelo_a": "ResNet50",
+      "modelo_b": "EfficientNet-B0",
+      "dif_media": -0.01690659229041789,
+      "t_nadeau_bengio": -1.366344875893153,
+      "p_nadeau_bengio": 0.2436008586533887,
+      "p_wilcoxon": 0.125,
+      "p_nb_holm": 0.4872017173067774,
+      "p_wilcoxon_holm": 0.375,
+      "significativo_holm": false
+    },
+    {
+      "modelo_a": "ResNet50",
+      "modelo_b": "Ensemble",
+      "dif_media": -0.0446192688455747,
+      "t_nadeau_bengio": -6.082105849816112,
+      "p_nadeau_bengio": 0.0036936596388696635,
+      "p_wilcoxon": 0.0625,
+      "p_nb_holm": 0.02216195783321798,
+      "p_wilcoxon_holm": 0.375,
+      "significativo_holm": true
+    },
+    {
+      "modelo_a": "ResNet50",
+      "modelo_b": "Fusión multimodal",
+      "dif_media": -0.03777272530991997,
+      "t_nadeau_bengio": -2.91016009545118,
+      "p_nadeau_bengio": 0.04367115762311184,
+      "p_wilcoxon": 0.0625,
+      "p_nb_holm": 0.21835578811555922,
+      "p_wilcoxon_holm": 0.375,
+      "significativo_holm": false
+    },
+    {
+      "modelo_a": "EfficientNet-B0",
+      "modelo_b": "Ensemble",
+      "dif_media": -0.02771267655515681,
+      "t_nadeau_bengio": -2.1061278724292953,
+      "p_nadeau_bengio": 0.10293900256559534,
+      "p_wilcoxon": 0.0625,
+      "p_nb_holm": 0.41175601026238134,
+      "p_wilcoxon_holm": 0.375,
+      "significativo_holm": false
+    },
+    {
+      "modelo_a": "EfficientNet-B0",
+      "modelo_b": "Fusión multimodal",
+      "dif_media": -0.020866133019502086,
+      "t_nadeau_bengio": -1.7275871971961185,
+      "p_nadeau_bengio": 0.15913103681440144,
+      "p_wilcoxon": 0.125,
+      "p_nb_holm": 0.4773931104432043,
+      "p_wilcoxon_holm": 0.375,
+      "significativo_holm": false
+    },
+    {
+      "modelo_a": "Ensemble",
+      "modelo_b": "Fusión multimodal",
+      "dif_media": 0.0068465435356547255,
+      "t_nadeau_bengio": 0.8834772809886171,
+      "p_nadeau_bengio": 0.42688100352026204,
+      "p_wilcoxon": 0.3125,
+      "p_nb_holm": 0.4872017173067774,
+      "p_wilcoxon_holm": 0.375,
+      "significativo_holm": false
+    }
+  ],
+  "mcnemar": [
+    {
+      "test": "McNemar (chi² con corrección)",
+      "modelo_a": "ResNet50",
+      "modelo_b": "EfficientNet-B0",
+      "solo_a_acierta": 20,
+      "solo_b_acierta": 29,
+      "statistic": 1.3061224489795917,
+      "p_value": 0.25309790894711237,
+      "decision": "No se rechaza H0",
+      "h0": "ResNet50 y EfficientNet-B0 tienen la misma tasa de error en las mismas unidades",
+      "p_holm": 0.5061958178942247,
+      "decision_holm": "No se rechaza H0"
+    },
+    {
+      "test": "McNemar (chi² con corrección)",
+      "modelo_a": "ResNet50",
+      "modelo_b": "Ensemble",
+      "solo_a_acierta": 3,
+      "solo_b_acierta": 25,
+      "statistic": 15.75,
+      "p_value": 7.228793882618061e-05,
+      "decision": "Se rechaza H0",
+      "h0": "ResNet50 y Ensemble tienen la misma tasa de error en las mismas unidades",
+      "p_holm": 0.0004337276329570836,
+      "decision_holm": "Se rechaza H0"
+    },
+    {
+      "test": "McNemar (chi² con corrección)",
+      "modelo_a": "ResNet50",
+      "modelo_b": "Fusión multimodal",
+      "solo_a_acierta": 5,
+      "solo_b_acierta": 29,
+      "statistic": 15.558823529411764,
+      "p_value": 7.997751280618724e-05,
+      "decision": "Se rechaza H0",
+      "h0": "ResNet50 y Fusión multimodal tienen la misma tasa de error en las mismas unidades",
+      "p_holm": 0.0004337276329570836,
+      "decision_holm": "Se rechaza H0"
+    },
+    {
+      "test": "McNemar exacta",
+      "modelo_a": "EfficientNet-B0",
+      "modelo_b": "Ensemble",
+      "solo_a_acierta": 4,
+      "solo_b_acierta": 17,
+      "statistic": 4.0,
+      "p_value": 0.007197380065917969,
+      "decision": "Se rechaza H0",
+      "h0": "EfficientNet-B0 y Ensemble tienen la misma tasa de error en las mismas unidades",
+      "p_holm": 0.021592140197753906,
+      "decision_holm": "Se rechaza H0"
+    },
+    {
+      "test": "McNemar (chi² con corrección)",
+      "modelo_a": "EfficientNet-B0",
+      "modelo_b": "Fusión multimodal",
+      "solo_a_acierta": 5,
+      "solo_b_acierta": 20,
+      "statistic": 7.84,
+      "p_value": 0.005110260660855866,
+      "decision": "Se rechaza H0",
+      "h0": "EfficientNet-B0 y Fusión multimodal tienen la misma tasa de error en las mismas unidades",
+      "p_holm": 0.020441042643423463,
+      "decision_holm": "Se rechaza H0"
+    },
+    {
+      "test": "McNemar exacta",
+      "modelo_a": "Ensemble",
+      "modelo_b": "Fusión multimodal",
+      "solo_a_acierta": 7,
+      "solo_b_acierta": 9,
+      "statistic": 7.0,
+      "p_value": 0.803619384765625,
+      "decision": "No se rechaza H0",
+      "h0": "Ensemble y Fusión multimodal tienen la misma tasa de error en las mismas unidades",
+      "p_holm": 0.803619384765625,
+      "decision_holm": "No se rechaza H0"
+    }
+  ],
+  "cochran": {
+    "test": "Q de Cochran",
+    "modelos": [
+      "ResNet50",
+      "EfficientNet-B0",
+      "Ensemble",
+      "Fusión multimodal"
+    ],
+    "statistic": 26.6878612716763,
+    "df": 3,
+    "p_value": 6.844555253319074e-06,
+    "decision": "Se rechaza H0",
+    "h0": "Todos los modelos tienen la misma proporción de aciertos"
+  },
+  "binomial": {
+    "test": "Binomial exacta vs. tasa sin información (estadístico = aciertos)",
+    "statistic": 245.0,
+    "k": 245,
+    "n": 288,
+    "baseline": 0.05684547638110488,
+    "accuracy": 0.8506944444444444,
+    "p_value": 2.242779530879429e-255,
+    "decision": "Se rechaza H0",
+    "h0": "La exactitud del modelo no supera la de predecir siempre la clase mayoritaria"
+  },
+  "selective": {
+    "umbral": 0.8899999999999999,
+    "objetivo_exactitud": 0.95,
+    "cobertura_test": 0.6493055555555556,
+    "exactitud_aceptadas": 0.9786096256684492,
+    "exactitud_ci": [
+      0.9463003194787494,
+      0.9916510098924025
+    ],
+    "exactitud_revision": 0.6138613861386139,
+    "n_auto": 187,
+    "n_revision": 101
+  },
+  "risk_coverage_oof": [
+    {
+      "umbral": 0.05,
+      "cobertura": 1.0,
+      "exactitud": 0.7622097678142514
+    },
+    {
+      "umbral": 0.06,
+      "cobertura": 1.0,
+      "exactitud": 0.7622097678142514
+    },
+    {
+      "umbral": 0.07,
+      "cobertura": 1.0,
+      "exactitud": 0.7622097678142514
+    },
+    {
+      "umbral": 0.08,
+      "cobertura": 1.0,
+      "exactitud": 0.7622097678142514
+    },
+    {
+      "umbral": 0.09,
+      "cobertura": 1.0,
+      "exactitud": 0.7622097678142514
+    },
+    {
+      "umbral": 0.09999999999999999,
+      "cobertura": 1.0,
+      "exactitud": 0.7622097678142514
+    },
+    {
+      "umbral": 0.10999999999999999,
+      "cobertura": 1.0,
+      "exactitud": 0.7622097678142514
+    },
+    {
+      "umbral": 0.12,
+      "cobertura": 1.0,
+      "exactitud": 0.7622097678142514
+    },
+    {
+      "umbral": 0.13,
+      "cobertura": 1.0,
+      "exactitud": 0.7622097678142514
+    },
+    {
+      "umbral": 0.13999999999999999,
+      "cobertura": 1.0,
+      "exactitud": 0.7622097678142514
+    },
+    {
+      "umbral": 0.14999999999999997,
+      "cobertura": 0.9991993594875901,
+      "exactitud": 0.7628205128205128
+    },
+    {
+      "umbral": 0.15999999999999998,
+      "cobertura": 0.9983987189751802,
+      "exactitud": 0.7634322373696872
+    },
+    {
+      "umbral": 0.16999999999999998,
+      "cobertura": 0.9983987189751802,
+      "exactitud": 0.7634322373696872
+    },
+    {
+      "umbral": 0.18,
+      "cobertura": 0.9967974379503602,
+      "exactitud": 0.7646586345381526
+    },
+    {
+      "umbral": 0.19,
+      "cobertura": 0.9959967974379503,
+      "exactitud": 0.7652733118971061
+    },
+    {
+      "umbral": 0.19999999999999996,
+      "cobertura": 0.9951961569255404,
+      "exactitud": 0.7658889782783588
+    },
+    {
+      "umbral": 0.20999999999999996,
+      "cobertura": 0.9927942353883107,
+      "exactitud": 0.7677419354838709
+    },
+    {
+      "umbral": 0.21999999999999997,
+      "cobertura": 0.9927942353883107,
+      "exactitud": 0.7677419354838709
+    },
+    {
+      "umbral": 0.22999999999999998,
+      "cobertura": 0.9919935948759008,
+      "exactitud": 0.7675544794188862
+    },
+    {
+      "umbral": 0.24,
+      "cobertura": 0.9911929543634908,
+      "exactitud": 0.7673667205169629
+    },
+    {
+      "umbral": 0.24999999999999994,
+      "cobertura": 0.9871897518014412,
+      "exactitud": 0.7696674776966748
+    },
+    {
+      "umbral": 0.25999999999999995,
+      "cobertura": 0.9863891112890312,
+      "exactitud": 0.7702922077922078
+    },
+    {
+      "umbral": 0.26999999999999996,
+      "cobertura": 0.9839871897518014,
+      "exactitud": 0.7713588283157038
+    },
+    {
+      "umbral": 0.27999999999999997,
+      "cobertura": 0.9807846277021617,
+      "exactitud": 0.773061224489796
+    },
+    {
+      "umbral": 0.29,
+      "cobertura": 0.977582065652522,
+      "exactitud": 0.7755937755937756
+    },
+    {
+      "umbral": 0.3,
+      "cobertura": 0.9751801441152922,
+      "exactitud": 0.777504105090312
+    },
+    {
+      "umbral": 0.30999999999999994,
+      "cobertura": 0.9703763010408326,
+      "exactitud": 0.7805280528052805
+    },
+    {
+      "umbral": 0.31999999999999995,
+      "cobertura": 0.9655724579663731,
+      "exactitud": 0.7835820895522388
+    },
+    {
+      "umbral": 0.32999999999999996,
+      "cobertura": 0.9591673338670936,
+      "exactitud": 0.7863105175292153
+    },
+    {
+      "umbral": 0.33999999999999997,
+      "cobertura": 0.955964771817454,
+      "exactitud": 0.788107202680067
+    },
+    {
+      "umbral": 0.3499999999999999,
+      "cobertura": 0.9519615692554043,
+      "exactitud": 0.7905803195962994
+    },
+    {
+      "umbral": 0.35999999999999993,
+      "cobertura": 0.9471577261809447,
+      "exactitud": 0.7945900253592562
+    },
+    {
+      "umbral": 0.36999999999999994,
+      "cobertura": 0.944755804643715,
+      "exactitud": 0.7966101694915254
+    },
+    {
+      "umbral": 0.37999999999999995,
+      "cobertura": 0.9375500400320256,
+      "exactitud": 0.8001707941929974
+    },
+    {
+      "umbral": 0.38999999999999996,
+      "cobertura": 0.9343474779823859,
+      "exactitud": 0.8029134532990574
+    },
+    {
+      "umbral": 0.3999999999999999,
+      "cobertura": 0.9263410728582866,
+      "exactitud": 0.8072601555747623
+    },
+    {
+      "umbral": 0.4099999999999999,
+      "cobertura": 0.922337870296237,
+      "exactitud": 0.8081597222222222
+    },
+    {
+      "umbral": 0.41999999999999993,
+      "cobertura": 0.9127301841473179,
+      "exactitud": 0.8122807017543859
+    },
+    {
+      "umbral": 0.42999999999999994,
+      "cobertura": 0.9095276220976781,
+      "exactitud": 0.8151408450704225
+    },
+    {
+      "umbral": 0.43999999999999995,
+      "cobertura": 0.9055244195356285,
+      "exactitud": 0.8169761273209549
+    },
+    {
+      "umbral": 0.4499999999999999,
+      "cobertura": 0.899919935948759,
+      "exactitud": 0.8202846975088968
+    },
+    {
+      "umbral": 0.4599999999999999,
+      "cobertura": 0.8911128903122498,
+      "exactitud": 0.8238993710691824
+    },
+    {
+      "umbral": 0.4699999999999999,
+      "cobertura": 0.8863090472377902,
+      "exactitud": 0.8247515808491418
+    },
+    {
+      "umbral": 0.4799999999999999,
+      "cobertura": 0.8767013610888711,
+      "exactitud": 0.8301369863013699
+    },
+    {
+      "umbral": 0.48999999999999994,
+      "cobertura": 0.8718975180144115,
+      "exactitud": 0.8347107438016529
+    },
+    {
+      "umbral": 0.49999999999999994,
+      "cobertura": 0.8670936749399519,
+      "exactitud": 0.8365650969529086
+    },
+    {
+      "umbral": 0.5099999999999999,
+      "cobertura": 0.8614891913530824,
+      "exactitud": 0.8392193308550185
+    },
+    {
+      "umbral": 0.5199999999999999,
+      "cobertura": 0.8502802241793435,
+      "exactitud": 0.847457627118644
+    },
+    {
+      "umbral": 0.5299999999999999,
+      "cobertura": 0.8470776621297038,
+      "exactitud": 0.8506616257088847
+    },
+    {
+      "umbral": 0.5399999999999999,
+      "cobertura": 0.8438751000800641,
+      "exactitud": 0.8510436432637571
+    },
+    {
+      "umbral": 0.5499999999999999,
+      "cobertura": 0.8366693354683747,
+      "exactitud": 0.8555023923444977
+    },
+    {
+      "umbral": 0.5599999999999999,
+      "cobertura": 0.8286629303442754,
+      "exactitud": 0.8589371980676328
+    },
+    {
+      "umbral": 0.57,
+      "cobertura": 0.8206565252201762,
+      "exactitud": 0.8604878048780488
+    },
+    {
+      "umbral": 0.58,
+      "cobertura": 0.8126501200960768,
+      "exactitud": 0.8630541871921182
+    },
+    {
+      "umbral": 0.59,
+      "cobertura": 0.811048839071257,
+      "exactitud": 0.8637709772951628
+    },
+    {
+      "umbral": 0.6,
+      "cobertura": 0.8030424339471577,
+      "exactitud": 0.8703888334995015
+    },
+    {
+      "umbral": 0.61,
+      "cobertura": 0.7966373098478783,
+      "exactitud": 0.8733668341708543
+    },
+    {
+      "umbral": 0.62,
+      "cobertura": 0.7878302642113691,
+      "exactitud": 0.8770325203252033
+    },
+    {
+      "umbral": 0.63,
+      "cobertura": 0.7798238590872698,
+      "exactitud": 0.8829568788501027
+    },
+    {
+      "umbral": 0.6399999999999999,
+      "cobertura": 0.7734187349879904,
+      "exactitud": 0.8861283643892339
+    },
+    {
+      "umbral": 0.6499999999999999,
+      "cobertura": 0.7662129703763011,
+      "exactitud": 0.8892371995820272
+    },
+    {
+      "umbral": 0.6599999999999999,
+      "cobertura": 0.7614091273018415,
+      "exactitud": 0.8937960042060988
+    },
+    {
+      "umbral": 0.6699999999999999,
+      "cobertura": 0.7526020816653323,
+      "exactitud": 0.9
+    },
+    {
+      "umbral": 0.6799999999999999,
+      "cobertura": 0.745396317053643,
+      "exactitud": 0.9044038668098818
+    },
+    {
+      "umbral": 0.69,
+      "cobertura": 0.7389911929543634,
+      "exactitud": 0.9079089924160346
+    },
+    {
+      "umbral": 0.7,
+      "cobertura": 0.734187349879904,
+      "exactitud": 0.9094874591057798
+    },
+    {
+      "umbral": 0.71,
+      "cobertura": 0.7301841473178543,
+      "exactitud": 0.9122807017543859
+    },
+    {
+      "umbral": 0.72,
+      "cobertura": 0.7261809447558046,
+      "exactitud": 0.9151047409040793
+    },
+    {
+      "umbral": 0.73,
+      "cobertura": 0.7229783827061649,
+      "exactitud": 0.9158361018826136
+    },
+    {
+      "umbral": 0.74,
+      "cobertura": 0.7205764611689351,
+      "exactitud": 0.9166666666666666
+    },
+    {
+      "umbral": 0.7499999999999999,
+      "cobertura": 0.7117694155324259,
+      "exactitud": 0.9167604049493814
+    },
+    {
+      "umbral": 0.7599999999999999,
+      "cobertura": 0.7045636509207366,
+      "exactitud": 0.9193181818181818
+    },
+    {
+      "umbral": 0.7699999999999999,
+      "cobertura": 0.6941553242594075,
+      "exactitud": 0.9250288350634371
+    },
+    {
+      "umbral": 0.7799999999999999,
+      "cobertura": 0.6893514811849479,
+      "exactitud": 0.9256678281068524
+    },
+    {
+      "umbral": 0.7899999999999999,
+      "cobertura": 0.6861489191353083,
+      "exactitud": 0.926487747957993
+    },
+    {
+      "umbral": 0.7999999999999999,
+      "cobertura": 0.6805444355484388,
+      "exactitud": 0.928235294117647
+    },
+    {
+      "umbral": 0.8099999999999999,
+      "cobertura": 0.6741393114491593,
+      "exactitud": 0.9311163895486936
+    },
+    {
+      "umbral": 0.82,
+      "cobertura": 0.6661329063250601,
+      "exactitud": 0.9375
+    },
+    {
+      "umbral": 0.83,
+      "cobertura": 0.6613290632506005,
+      "exactitud": 0.937046004842615
+    },
+    {
+      "umbral": 0.84,
+      "cobertura": 0.6525220176140912,
+      "exactitud": 0.9386503067484663
+    },
+    {
+      "umbral": 0.8499999999999999,
+      "cobertura": 0.6429143314651722,
+      "exactitud": 0.9402241594022416
+    },
+    {
+      "umbral": 0.8599999999999999,
+      "cobertura": 0.6349079263410728,
+      "exactitud": 0.9445145018915511
+    },
+    {
+      "umbral": 0.8699999999999999,
+      "cobertura": 0.6277021617293835,
+      "exactitud": 0.9438775510204082
+    },
+    {
+      "umbral": 0.8799999999999999,
+      "cobertura": 0.622898318654924,
+      "exactitud": 0.9460154241645244
+    },
+    {
+      "umbral": 0.8899999999999999,
+      "cobertura": 0.611689351481185,
+      "exactitud": 0.9502617801047121
+    },
+    {
+      "umbral": 0.8999999999999999,
+      "cobertura": 0.600480384307446,
+      "exactitud": 0.9533333333333334
+    },
+    {
+      "umbral": 0.9099999999999999,
+      "cobertura": 0.5916733386709367,
+      "exactitud": 0.9553450608930988
+    },
+    {
+      "umbral": 0.9199999999999999,
+      "cobertura": 0.5740592473979184,
+      "exactitud": 0.9553695955369595
+    },
+    {
+      "umbral": 0.9299999999999999,
+      "cobertura": 0.5580464371497198,
+      "exactitud": 0.9598278335724534
+    },
+    {
+      "umbral": 0.94,
+      "cobertura": 0.5404323458767014,
+      "exactitud": 0.9629629629629629
+    },
+    {
+      "umbral": 0.95,
+      "cobertura": 0.5236188951160928,
+      "exactitud": 0.9663608562691132
+    }
+  ],
+  "risk_coverage_test": [
+    {
+      "umbral": 0.05,
+      "cobertura": 1.0,
+      "exactitud": 0.8506944444444444
+    },
+    {
+      "umbral": 0.06,
+      "cobertura": 1.0,
+      "exactitud": 0.8506944444444444
+    },
+    {
+      "umbral": 0.07,
+      "cobertura": 1.0,
+      "exactitud": 0.8506944444444444
+    },
+    {
+      "umbral": 0.08,
+      "cobertura": 1.0,
+      "exactitud": 0.8506944444444444
+    },
+    {
+      "umbral": 0.09,
+      "cobertura": 1.0,
+      "exactitud": 0.8506944444444444
+    },
+    {
+      "umbral": 0.09999999999999999,
+      "cobertura": 1.0,
+      "exactitud": 0.8506944444444444
+    },
+    {
+      "umbral": 0.10999999999999999,
+      "cobertura": 1.0,
+      "exactitud": 0.8506944444444444
+    },
+    {
+      "umbral": 0.12,
+      "cobertura": 1.0,
+      "exactitud": 0.8506944444444444
+    },
+    {
+      "umbral": 0.13,
+      "cobertura": 1.0,
+      "exactitud": 0.8506944444444444
+    },
+    {
+      "umbral": 0.13999999999999999,
+      "cobertura": 1.0,
+      "exactitud": 0.8506944444444444
+    },
+    {
+      "umbral": 0.14999999999999997,
+      "cobertura": 1.0,
+      "exactitud": 0.8506944444444444
+    },
+    {
+      "umbral": 0.15999999999999998,
+      "cobertura": 1.0,
+      "exactitud": 0.8506944444444444
+    },
+    {
+      "umbral": 0.16999999999999998,
+      "cobertura": 1.0,
+      "exactitud": 0.8506944444444444
+    },
+    {
+      "umbral": 0.18,
+      "cobertura": 1.0,
+      "exactitud": 0.8506944444444444
+    },
+    {
+      "umbral": 0.19,
+      "cobertura": 1.0,
+      "exactitud": 0.8506944444444444
+    },
+    {
+      "umbral": 0.19999999999999996,
+      "cobertura": 1.0,
+      "exactitud": 0.8506944444444444
+    },
+    {
+      "umbral": 0.20999999999999996,
+      "cobertura": 0.9965277777777778,
+      "exactitud": 0.8536585365853658
+    },
+    {
+      "umbral": 0.21999999999999997,
+      "cobertura": 0.9930555555555556,
+      "exactitud": 0.8531468531468531
+    },
+    {
+      "umbral": 0.22999999999999998,
+      "cobertura": 0.9930555555555556,
+      "exactitud": 0.8531468531468531
+    },
+    {
+      "umbral": 0.24,
+      "cobertura": 0.9930555555555556,
+      "exactitud": 0.8531468531468531
+    },
+    {
+      "umbral": 0.24999999999999994,
+      "cobertura": 0.9895833333333334,
+      "exactitud": 0.8526315789473684
+    },
+    {
+      "umbral": 0.25999999999999995,
+      "cobertura": 0.9861111111111112,
+      "exactitud": 0.852112676056338
+    },
+    {
+      "umbral": 0.26999999999999996,
+      "cobertura": 0.9791666666666666,
+      "exactitud": 0.8581560283687943
+    },
+    {
+      "umbral": 0.27999999999999997,
+      "cobertura": 0.9791666666666666,
+      "exactitud": 0.8581560283687943
+    },
+    {
+      "umbral": 0.29,
+      "cobertura": 0.9756944444444444,
+      "exactitud": 0.8576512455516014
+    },
+    {
+      "umbral": 0.3,
+      "cobertura": 0.9756944444444444,
+      "exactitud": 0.8576512455516014
+    },
+    {
+      "umbral": 0.30999999999999994,
+      "cobertura": 0.96875,
+      "exactitud": 0.8566308243727598
+    },
+    {
+      "umbral": 0.31999999999999995,
+      "cobertura": 0.9652777777777778,
+      "exactitud": 0.8561151079136691
+    },
+    {
+      "umbral": 0.32999999999999996,
+      "cobertura": 0.9618055555555556,
+      "exactitud": 0.8592057761732852
+    },
+    {
+      "umbral": 0.33999999999999997,
+      "cobertura": 0.9618055555555556,
+      "exactitud": 0.8592057761732852
+    },
+    {
+      "umbral": 0.3499999999999999,
+      "cobertura": 0.9618055555555556,
+      "exactitud": 0.8592057761732852
+    },
+    {
+      "umbral": 0.35999999999999993,
+      "cobertura": 0.9618055555555556,
+      "exactitud": 0.8592057761732852
+    },
+    {
+      "umbral": 0.36999999999999994,
+      "cobertura": 0.9513888888888888,
+      "exactitud": 0.8613138686131386
+    },
+    {
+      "umbral": 0.37999999999999995,
+      "cobertura": 0.9444444444444444,
+      "exactitud": 0.8639705882352942
+    },
+    {
+      "umbral": 0.38999999999999996,
+      "cobertura": 0.9409722222222222,
+      "exactitud": 0.8671586715867159
+    },
+    {
+      "umbral": 0.3999999999999999,
+      "cobertura": 0.9340277777777778,
+      "exactitud": 0.8698884758364313
+    },
+    {
+      "umbral": 0.4099999999999999,
+      "cobertura": 0.9340277777777778,
+      "exactitud": 0.8698884758364313
+    },
+    {
+      "umbral": 0.41999999999999993,
+      "cobertura": 0.9305555555555556,
+      "exactitud": 0.8731343283582089
+    },
+    {
+      "umbral": 0.42999999999999994,
+      "cobertura": 0.9236111111111112,
+      "exactitud": 0.8796992481203008
+    },
+    {
+      "umbral": 0.43999999999999995,
+      "cobertura": 0.9201388888888888,
+      "exactitud": 0.8830188679245283
+    },
+    {
+      "umbral": 0.4499999999999999,
+      "cobertura": 0.90625,
+      "exactitud": 0.89272030651341
+    },
+    {
+      "umbral": 0.4599999999999999,
+      "cobertura": 0.8993055555555556,
+      "exactitud": 0.8996138996138996
+    },
+    {
+      "umbral": 0.4699999999999999,
+      "cobertura": 0.8958333333333334,
+      "exactitud": 0.8992248062015504
+    },
+    {
+      "umbral": 0.4799999999999999,
+      "cobertura": 0.8888888888888888,
+      "exactitud": 0.90234375
+    },
+    {
+      "umbral": 0.48999999999999994,
+      "cobertura": 0.8819444444444444,
+      "exactitud": 0.9015748031496063
+    },
+    {
+      "umbral": 0.49999999999999994,
+      "cobertura": 0.8784722222222222,
+      "exactitud": 0.9011857707509882
+    },
+    {
+      "umbral": 0.5099999999999999,
+      "cobertura": 0.8784722222222222,
+      "exactitud": 0.9011857707509882
+    },
+    {
+      "umbral": 0.5199999999999999,
+      "cobertura": 0.8784722222222222,
+      "exactitud": 0.9011857707509882
+    },
+    {
+      "umbral": 0.5299999999999999,
+      "cobertura": 0.8680555555555556,
+      "exactitud": 0.908
+    },
+    {
+      "umbral": 0.5399999999999999,
+      "cobertura": 0.8645833333333334,
+      "exactitud": 0.9076305220883534
+    },
+    {
+      "umbral": 0.5499999999999999,
+      "cobertura": 0.8541666666666666,
+      "exactitud": 0.9105691056910569
+    },
+    {
+      "umbral": 0.5599999999999999,
+      "cobertura": 0.8506944444444444,
+      "exactitud": 0.9142857142857143
+    },
+    {
+      "umbral": 0.57,
+      "cobertura": 0.8472222222222222,
+      "exactitud": 0.9180327868852459
+    },
+    {
+      "umbral": 0.58,
+      "cobertura": 0.84375,
+      "exactitud": 0.9218106995884774
+    },
+    {
+      "umbral": 0.59,
+      "cobertura": 0.84375,
+      "exactitud": 0.9218106995884774
+    },
+    {
+      "umbral": 0.6,
+      "cobertura": 0.8402777777777778,
+      "exactitud": 0.9256198347107438
+    },
+    {
+      "umbral": 0.61,
+      "cobertura": 0.8263888888888888,
+      "exactitud": 0.9327731092436975
+    },
+    {
+      "umbral": 0.62,
+      "cobertura": 0.8229166666666666,
+      "exactitud": 0.9367088607594937
+    },
+    {
+      "umbral": 0.63,
+      "cobertura": 0.8159722222222222,
+      "exactitud": 0.9404255319148936
+    },
+    {
+      "umbral": 0.6399999999999999,
+      "cobertura": 0.8159722222222222,
+      "exactitud": 0.9404255319148936
+    },
+    {
+      "umbral": 0.6499999999999999,
+      "cobertura": 0.8090277777777778,
+      "exactitud": 0.944206008583691
+    },
+    {
+      "umbral": 0.6599999999999999,
+      "cobertura": 0.8020833333333334,
+      "exactitud": 0.9437229437229437
+    },
+    {
+      "umbral": 0.6699999999999999,
+      "cobertura": 0.7916666666666666,
+      "exactitud": 0.9429824561403509
+    },
+    {
+      "umbral": 0.6799999999999999,
+      "cobertura": 0.7847222222222222,
+      "exactitud": 0.9469026548672567
+    },
+    {
+      "umbral": 0.69,
+      "cobertura": 0.7847222222222222,
+      "exactitud": 0.9469026548672567
+    },
+    {
+      "umbral": 0.7,
+      "cobertura": 0.78125,
+      "exactitud": 0.9466666666666667
+    },
+    {
+      "umbral": 0.71,
+      "cobertura": 0.7743055555555556,
+      "exactitud": 0.9506726457399103
+    },
+    {
+      "umbral": 0.72,
+      "cobertura": 0.7743055555555556,
+      "exactitud": 0.9506726457399103
+    },
+    {
+      "umbral": 0.73,
+      "cobertura": 0.7708333333333334,
+      "exactitud": 0.9504504504504504
+    },
+    {
+      "umbral": 0.74,
+      "cobertura": 0.7708333333333334,
+      "exactitud": 0.9504504504504504
+    },
+    {
+      "umbral": 0.7499999999999999,
+      "cobertura": 0.7638888888888888,
+      "exactitud": 0.9545454545454546
+    },
+    {
+      "umbral": 0.7599999999999999,
+      "cobertura": 0.7604166666666666,
+      "exactitud": 0.958904109589041
+    },
+    {
+      "umbral": 0.7699999999999999,
+      "cobertura": 0.7534722222222222,
+      "exactitud": 0.9585253456221198
+    },
+    {
+      "umbral": 0.7799999999999999,
+      "cobertura": 0.75,
+      "exactitud": 0.9583333333333334
+    },
+    {
+      "umbral": 0.7899999999999999,
+      "cobertura": 0.7361111111111112,
+      "exactitud": 0.9575471698113207
+    },
+    {
+      "umbral": 0.7999999999999999,
+      "cobertura": 0.7291666666666666,
+      "exactitud": 0.9571428571428572
+    },
+    {
+      "umbral": 0.8099999999999999,
+      "cobertura": 0.7256944444444444,
+      "exactitud": 0.9617224880382775
+    },
+    {
+      "umbral": 0.82,
+      "cobertura": 0.7222222222222222,
+      "exactitud": 0.9615384615384616
+    },
+    {
+      "umbral": 0.83,
+      "cobertura": 0.7083333333333334,
+      "exactitud": 0.9656862745098039
+    },
+    {
+      "umbral": 0.84,
+      "cobertura": 0.7048611111111112,
+      "exactitud": 0.9704433497536946
+    },
+    {
+      "umbral": 0.8499999999999999,
+      "cobertura": 0.6909722222222222,
+      "exactitud": 0.9698492462311558
+    },
+    {
+      "umbral": 0.8599999999999999,
+      "cobertura": 0.6875,
+      "exactitud": 0.9696969696969697
+    },
+    {
+      "umbral": 0.8699999999999999,
+      "cobertura": 0.6770833333333334,
+      "exactitud": 0.9692307692307692
+    },
+    {
+      "umbral": 0.8799999999999999,
+      "cobertura": 0.6597222222222222,
+      "exactitud": 0.9736842105263158
+    },
+    {
+      "umbral": 0.8899999999999999,
+      "cobertura": 0.6493055555555556,
+      "exactitud": 0.9786096256684492
+    },
+    {
+      "umbral": 0.8999999999999999,
+      "cobertura": 0.6423611111111112,
+      "exactitud": 0.9783783783783784
+    },
+    {
+      "umbral": 0.9099999999999999,
+      "cobertura": 0.6388888888888888,
+      "exactitud": 0.9782608695652174
+    },
+    {
+      "umbral": 0.9199999999999999,
+      "cobertura": 0.6111111111111112,
+      "exactitud": 0.9829545454545454
+    },
+    {
+      "umbral": 0.9299999999999999,
+      "cobertura": 0.6076388888888888,
+      "exactitud": 0.9828571428571429
+    },
+    {
+      "umbral": 0.94,
+      "cobertura": 0.5833333333333334,
+      "exactitud": 0.9880952380952381
+    },
+    {
+      "umbral": 0.95,
+      "cobertura": 0.5520833333333334,
+      "exactitud": 0.9937106918238994
+    }
+  ],
+  "confidence_test": {
+    "test": "Mann-Whitney (confianza aciertos > errores)",
+    "statistic": 9385.0,
+    "p_value": 1.4984940650981365e-16,
+    "mediana_aciertos": 0.9918503760188415,
+    "mediana_errores": 0.5522227546705933,
+    "auc_confianza": 0.8908400569530137,
+    "decision": "Se rechaza H0",
+    "h0": "La confianza del modelo es igual en aciertos y errores"
+  },
+  "confusion": [
+    [
+      11,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      10,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      15,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      11,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      8,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0,
+      0,
+      2,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      1,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      16,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      16,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      14,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      18,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      10,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      13,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      14,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      1,
+      0,
+      0,
+      6,
+      0,
+      0,
+      0,
+      0,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      13,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      17,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      15,
+      1,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      2,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      10,
+      1
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      1,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      1,
+      2,
+      1,
+      1,
+      0,
+      16
+    ]
+  ],
+  "report": {
+    "Apis mellifera": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 11.0
+    },
+    "Argiope argentata": {
+      "precision": 1.0,
+      "recall": 0.9090909090909091,
+      "f1-score": 0.9523809523809523,
+      "support": 11.0
+    },
+    "Austrocylindropuntia subulata": {
+      "precision": 0.9375,
+      "recall": 1.0,
+      "f1-score": 0.967741935483871,
+      "support": 15.0
+    },
+    "Cathartes aura": {
+      "precision": 1.0,
+      "recall": 0.8461538461538461,
+      "f1-score": 0.9166666666666666,
+      "support": 13.0
+    },
+    "Columba livia": {
+      "precision": 0.7272727272727273,
+      "recall": 0.6153846153846154,
+      "f1-score": 0.6666666666666666,
+      "support": 13.0
+    },
+    "Columbina cruziana": {
+      "precision": 0.7692307692307693,
+      "recall": 0.7692307692307693,
+      "f1-score": 0.7692307692307693,
+      "support": 13.0
+    },
+    "Coragyps atratus": {
+      "precision": 1.0,
+      "recall": 0.8421052631578947,
+      "f1-score": 0.9142857142857143,
+      "support": 19.0
+    },
+    "Dives warczewiczi": {
+      "precision": 0.9411764705882353,
+      "recall": 0.8888888888888888,
+      "f1-score": 0.9142857142857143,
+      "support": 18.0
+    },
+    "Larosterna inca": {
+      "precision": 0.9333333333333333,
+      "recall": 0.8235294117647058,
+      "f1-score": 0.875,
+      "support": 17.0
+    },
+    "Larus belcheri": {
+      "precision": 0.9,
+      "recall": 0.9473684210526315,
+      "f1-score": 0.9230769230769231,
+      "support": 19.0
+    },
+    "Mimus longicaudatus": {
+      "precision": 0.625,
+      "recall": 1.0,
+      "f1-score": 0.7692307692307693,
+      "support": 10.0
+    },
+    "Nannopterum brasilianum": {
+      "precision": 0.7647058823529411,
+      "recall": 0.8666666666666667,
+      "f1-score": 0.8125,
+      "support": 15.0
+    },
+    "Nycticorax nycticorax": {
+      "precision": 0.9333333333333333,
+      "recall": 0.875,
+      "f1-score": 0.9032258064516129,
+      "support": 16.0
+    },
+    "Passer domesticus": {
+      "precision": 1.0,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.8,
+      "support": 3.0
+    },
+    "Pyrocephalus rubinus": {
+      "precision": 0.5454545454545454,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.6,
+      "support": 9.0
+    },
+    "Sicalis flaveola": {
+      "precision": 0.7647058823529411,
+      "recall": 0.9285714285714286,
+      "f1-score": 0.8387096774193549,
+      "support": 14.0
+    },
+    "Tyrannus melancholicus": {
+      "precision": 0.85,
+      "recall": 0.8947368421052632,
+      "f1-score": 0.8717948717948718,
+      "support": 19.0
+    },
+    "Zenaida auriculata": {
+      "precision": 0.8823529411764706,
+      "recall": 0.8823529411764706,
+      "f1-score": 0.8823529411764706,
+      "support": 17.0
+    },
+    "Zenaida meloda": {
+      "precision": 0.7692307692307693,
+      "recall": 0.7142857142857143,
+      "f1-score": 0.7407407407407407,
+      "support": 14.0
+    },
+    "Zonotrichia capensis": {
+      "precision": 0.8,
+      "recall": 0.7272727272727273,
+      "f1-score": 0.7619047619047619,
+      "support": 22.0
+    },
+    "accuracy": 0.8506944444444444,
+    "macro avg": {
+      "precision": 0.8571648327163033,
+      "recall": 0.8431985889067933,
+      "f1-score": 0.8439897455397931,
+      "support": 288.0
+    },
+    "weighted avg": {
+      "precision": 0.8618507437211481,
+      "recall": 0.8506944444444444,
+      "f1-score": 0.8520396513354063,
+      "support": 288.0
+    }
+  },
+  "ood_threshold": 0.22948920726776123,
+  "class_counts": {
+    "Zenaida meloda": 80,
+    "Zonotrichia capensis": 80,
+    "Apis mellifera": 80,
+    "Pyrocephalus rubinus": 80,
+    "Dives warczewiczi": 80,
+    "Coragyps atratus": 80,
+    "Sicalis flaveola": 80,
+    "Columbina cruziana": 80,
+    "Mimus longicaudatus": 80,
+    "Nannopterum brasilianum": 80,
+    "Argiope argentata": 80,
+    "Larus belcheri": 80,
+    "Austrocylindropuntia subulata": 80,
+    "Tyrannus melancholicus": 80,
+    "Zenaida auriculata": 80,
+    "Larosterna inca": 80,
+    "Nycticorax nycticorax": 80,
+    "Cathartes aura": 80,
+    "Columba livia": 68,
+    "Passer domesticus": 29
+  }
+}

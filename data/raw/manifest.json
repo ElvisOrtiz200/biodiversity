@@ -1,0 +1,16 @@
+{
+  "source": "iNaturalist API v1 (https://api.inaturalist.org/v1)",
+  "place": "Perú (place_id=7513)",
+  "period": "2023-01-01 a 2024-12-31",
+  "license": "Observaciones y fotos con licencias Creative Commons elegidas por cada autor",
+  "citation": "iNaturalist contributors, iNaturalist (2024). https://www.inaturalist.org",
+  "image_dataset": {
+    "n": 1537,
+    "n_species": 25,
+    "downloaded_at": "2026-11-15T17:19:15.078902+00:00"
+  },
+  "quality_dataset": {
+    "n": 14400,
+    "downloaded_at": "2026-11-15T17:06:46.004604+00:00"
+  }
+}
