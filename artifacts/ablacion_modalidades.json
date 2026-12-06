@@ -1,0 +1,53 @@
+{
+  "criterio_seleccion_cv": "argmax cv_f1_media",
+  "modelo_elegido_por_cv": "Ensemble",
+  "modelo_desplegado_a_priori": "Fusión multimodal",
+  "nota_seleccion": "El despliegue fue prefijado como Fusión multimodal en el código (deploy). Si la selección se hace solo con CV, el ranking favorece Ensemble (0.7453) frente a Fusión (0.7385). El conjunto de prueba no debe usarse para elegir el modelo.",
+  "aporte_contexto_tabular_test_f1": 0.024526618923638943,
+  "tabla": [
+    {
+      "modelo": "Ensemble",
+      "modalidades": "imagen (promedio probs ResNet50+EfficientNet)",
+      "cv_f1_media": 0.7453179901325484,
+      "cv_f1_sd": 0.04717763691589244,
+      "test_accuracy": 0.84375,
+      "test_f1_macro": 0.8194631266161542,
+      "test_top3": 0.9131944444444444,
+      "test_top5": 0.9444444444444444,
+      "delta_f1_vs_resnet50": 0.09158294046086324
+    },
+    {
+      "modelo": "Fusión multimodal",
+      "modalidades": "imagen (ambos embeddings) + mes + coordenadas",
+      "cv_f1_media": 0.7384714465968937,
+      "cv_f1_sd": 0.049124015794289703,
+      "test_accuracy": 0.8506944444444444,
+      "test_f1_macro": 0.8439897455397931,
+      "test_top3": 0.9236111111111112,
+      "test_top5": 0.9479166666666666,
+      "delta_f1_vs_resnet50": 0.11610955938450218
+    },
+    {
+      "modelo": "EfficientNet-B0",
+      "modalidades": "imagen (EfficientNet-B0)",
+      "cv_f1_media": 0.7176053135773917,
+      "cv_f1_sd": 0.036589073059051735,
+      "test_accuracy": 0.7986111111111112,
+      "test_f1_macro": 0.7835682790098065,
+      "test_top3": 0.9027777777777778,
+      "test_top5": 0.9375,
+      "delta_f1_vs_resnet50": 0.05568809285451559
+    },
+    {
+      "modelo": "ResNet50",
+      "modalidades": "imagen (ResNet50)",
+      "cv_f1_media": 0.7006987212869736,
+      "cv_f1_sd": 0.04057232342996801,
+      "test_accuracy": 0.7673611111111112,
+      "test_f1_macro": 0.7278801861552909,
+      "test_top3": 0.8888888888888888,
+      "test_top5": 0.9444444444444444,
+      "delta_f1_vs_resnet50": 0.0
+    }
+  ]
+}

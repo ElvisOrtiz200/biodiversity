@@ -1,0 +1,62 @@
+{
+  "fecha": "2026-12-06T18:27:57",
+  "sistema": "Windows-10-10.0.19045-SP0",
+  "python": "3.10.0",
+  "dispositivo": "CPU",
+  "operacion": "Engine.assess concurrente (ThreadPoolExecutor)",
+  "resultados": [
+    {
+      "workers": 1,
+      "n_jobs": 16,
+      "wall_ms": 5520.961000118405,
+      "throughput_jobs_per_s": 2.8980461915338394,
+      "latencia_ms": {
+        "p50": 320.5214000772685,
+        "p90": 416.8938500806689,
+        "p95": 419.3004001281224,
+        "media": 344.96110006875824,
+        "max": 419.47110020555556
+      }
+    },
+    {
+      "workers": 2,
+      "n_jobs": 16,
+      "wall_ms": 4437.490000156686,
+      "throughput_jobs_per_s": 3.6056419280798484,
+      "latencia_ms": {
+        "p50": 536.3254500553012,
+        "p90": 602.4833000265062,
+        "p95": 646.0112750064582,
+        "media": 548.7050750089111,
+        "max": 656.3263998832554
+      }
+    },
+    {
+      "workers": 4,
+      "n_jobs": 16,
+      "wall_ms": 4404.330699937418,
+      "throughput_jobs_per_s": 3.6327880647625634,
+      "latencia_ms": {
+        "p50": 1108.990249922499,
+        "p90": 1167.6491500111297,
+        "p95": 1182.3817749973387,
+        "media": 1075.5287374922773,
+        "max": 1217.3005000222474
+      }
+    },
+    {
+      "workers": 8,
+      "n_jobs": 16,
+      "wall_ms": 4158.068599877879,
+      "throughput_jobs_per_s": 3.8479403635788776,
+      "latencia_ms": {
+        "p50": 2017.0491999015212,
+        "p90": 2103.099999949336,
+        "p95": 2119.7895249933936,
+        "media": 1986.646949997521,
+        "max": 2158.09869999066
+      }
+    }
+  ],
+  "limites": "Prueba local de concurrencia de inferencia en un proceso. No mide escrituras SQLite concurrentes ni escalabilidad multi-nodo."
+}

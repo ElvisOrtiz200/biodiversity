@@ -1,0 +1,168 @@
+{
+  "n_train_emb": 1249,
+  "n_test_emb": 288,
+  "metodo": "cosine sobre concat(ResNet50, EfficientNet-B0) L2-normalizado",
+  "max_sim_media": 0.6297323107719421,
+  "max_sim_p50": 0.6339755654335022,
+  "max_sim_p95": 0.7661591172218323,
+  "max_sim_max": 0.8960411548614502,
+  "conteo_por_umbral": {
+    "0.99": 0,
+    "0.98": 0,
+    "0.95": 0,
+    "0.9": 0
+  },
+  "top_pares": [
+    {
+      "test_id": 145939961,
+      "train_id": 145939157,
+      "cosine_sim": 0.8960411548614502
+    },
+    {
+      "test_id": 248383794,
+      "train_id": 237776978,
+      "cosine_sim": 0.8484928011894226
+    },
+    {
+      "test_id": 219308666,
+      "train_id": 215713364,
+      "cosine_sim": 0.8474398851394653
+    },
+    {
+      "test_id": 204353480,
+      "train_id": 224033107,
+      "cosine_sim": 0.8466506004333496
+    },
+    {
+      "test_id": 145939959,
+      "train_id": 145939157,
+      "cosine_sim": 0.8293684720993042
+    },
+    {
+      "test_id": 185103458,
+      "train_id": 229822468,
+      "cosine_sim": 0.8121791481971741
+    },
+    {
+      "test_id": 170074394,
+      "train_id": 176422158,
+      "cosine_sim": 0.7892589569091797
+    },
+    {
+      "test_id": 213581945,
+      "train_id": 233858137,
+      "cosine_sim": 0.7864996194839478
+    },
+    {
+      "test_id": 256492320,
+      "train_id": 237777987,
+      "cosine_sim": 0.7826406955718994
+    },
+    {
+      "test_id": 157364332,
+      "train_id": 173111386,
+      "cosine_sim": 0.780418336391449
+    },
+    {
+      "test_id": 190685448,
+      "train_id": 173111386,
+      "cosine_sim": 0.7777296900749207
+    },
+    {
+      "test_id": 259632355,
+      "train_id": 246635248,
+      "cosine_sim": 0.7752065658569336
+    },
+    {
+      "test_id": 339087254,
+      "train_id": 239297926,
+      "cosine_sim": 0.7730316519737244
+    },
+    {
+      "test_id": 214213976,
+      "train_id": 157217526,
+      "cosine_sim": 0.7724398970603943
+    },
+    {
+      "test_id": 223126047,
+      "train_id": 317293013,
+      "cosine_sim": 0.7664679288864136
+    },
+    {
+      "test_id": 148093519,
+      "train_id": 250700381,
+      "cosine_sim": 0.7655855417251587
+    },
+    {
+      "test_id": 229752857,
+      "train_id": 270299819,
+      "cosine_sim": 0.7631570100784302
+    },
+    {
+      "test_id": 170354887,
+      "train_id": 190310775,
+      "cosine_sim": 0.7625606060028076
+    },
+    {
+      "test_id": 146799000,
+      "train_id": 224033107,
+      "cosine_sim": 0.7608776688575745
+    },
+    {
+      "test_id": 256495632,
+      "train_id": 196540727,
+      "cosine_sim": 0.7607129812240601
+    },
+    {
+      "test_id": 227752397,
+      "train_id": 224033107,
+      "cosine_sim": 0.7582527995109558
+    },
+    {
+      "test_id": 145938888,
+      "train_id": 358516836,
+      "cosine_sim": 0.7568448781967163
+    },
+    {
+      "test_id": 157308640,
+      "train_id": 157316791,
+      "cosine_sim": 0.7543041706085205
+    },
+    {
+      "test_id": 265461839,
+      "train_id": 239297926,
+      "cosine_sim": 0.7523177862167358
+    },
+    {
+      "test_id": 248383784,
+      "train_id": 223547722,
+      "cosine_sim": 0.7519741058349609
+    },
+    {
+      "test_id": 256492316,
+      "train_id": 250493196,
+      "cosine_sim": 0.751526415348053
+    },
+    {
+      "test_id": 161869804,
+      "train_id": 232131541,
+      "cosine_sim": 0.7511298656463623
+    },
+    {
+      "test_id": 173056758,
+      "train_id": 171215542,
+      "cosine_sim": 0.7473001480102539
+    },
+    {
+      "test_id": 257238060,
+      "train_id": 173319616,
+      "cosine_sim": 0.7457695007324219
+    },
+    {
+      "test_id": 238248915,
+      "train_id": 152660663,
+      "cosine_sim": 0.7443402409553528
+    }
+  ],
+  "interpretacion": "Pares con similitud muy alta (≥0.98) son candidatos a casi-duplicados visuales entre train y test pese a distinta user_id."
+}

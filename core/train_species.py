@@ -139,8 +139,9 @@ def train(log=print) -> dict:
                      "top5": top_k_accuracy_score(yte, p, k=5, labels=labels_idx),
                      "kappa": summ["kappa_cohen"], "mcc": summ["mcc"],
                      "cv_f1_media": float(np.mean(cv_f1[name])), "cv_f1_sd": float(np.std(cv_f1[name], ddof=1))})
-    test_df = pd.DataFrame(rows).sort_values("f1_macro", ascending=False)
-    log(test_df[["modelo", "accuracy", "f1_macro", "f1_ci_low", "f1_ci_high", "top3"]].to_string(index=False))
+    # Selección del modelo solo con CV (no con el test), para no sesgar el hold-out.
+    test_df = pd.DataFrame(rows).sort_values("cv_f1_media", ascending=False)
+    log(test_df[["modelo", "accuracy", "f1_macro", "f1_ci_low", "f1_ci_high", "top3", "cv_f1_media"]].to_string(index=False))
     best = test_df.iloc[0]["modelo"]
 
     mcn = [st.mcnemar_test(yte, preds[a], preds[b], a, b)

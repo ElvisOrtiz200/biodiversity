@@ -1,0 +1,316 @@
+{
+  "n_test": 288,
+  "n_boot": 2000,
+  "seed": 42,
+  "verificacion_contra_json": [
+    {
+      "modelo": "ResNet50",
+      "accuracy_recalc": 0.7673611111111112,
+      "accuracy_json": 0.7673611111111112,
+      "f1_recalc": 0.7278801861552909,
+      "f1_json": 0.7278801861552909,
+      "coincide": true
+    },
+    {
+      "modelo": "EfficientNet-B0",
+      "accuracy_recalc": 0.7986111111111112,
+      "accuracy_json": 0.7986111111111112,
+      "f1_recalc": 0.7835682790098065,
+      "f1_json": 0.7835682790098065,
+      "coincide": true
+    },
+    {
+      "modelo": "Ensemble",
+      "accuracy_recalc": 0.84375,
+      "accuracy_json": 0.84375,
+      "f1_recalc": 0.8194631266161542,
+      "f1_json": 0.8194631266161542,
+      "coincide": true
+    },
+    {
+      "modelo": "Fusión multimodal",
+      "accuracy_recalc": 0.8506944444444444,
+      "accuracy_json": 0.8506944444444444,
+      "f1_recalc": 0.8439897455397931,
+      "f1_json": 0.8439897455397931,
+      "coincide": true
+    }
+  ],
+  "comparaciones_pareadas": [
+    {
+      "a": "Fusión multimodal",
+      "b": "Ensemble",
+      "diff_accuracy": 0.00694444444444442,
+      "diff_f1_macro": 0.024526618923638943,
+      "diff_f1_ci_low": -0.013092480394149652,
+      "diff_f1_ci_high": 0.06597448604386842,
+      "ic_incluye_cero": true,
+      "solo_a_acierta": 9,
+      "solo_b_acierta": 7,
+      "mcnemar_p_exacto": 0.803619384765625
+    },
+    {
+      "a": "Ensemble",
+      "b": "EfficientNet-B0",
+      "diff_accuracy": 0.04513888888888884,
+      "diff_f1_macro": 0.035894847606347646,
+      "diff_f1_ci_low": -0.004199184951215107,
+      "diff_f1_ci_high": 0.08118835905663481,
+      "ic_incluye_cero": true,
+      "solo_a_acierta": 17,
+      "solo_b_acierta": 4,
+      "mcnemar_p_exacto": 0.007197380065917969
+    },
+    {
+      "a": "EfficientNet-B0",
+      "b": "ResNet50",
+      "diff_accuracy": 0.03125,
+      "diff_f1_macro": 0.05568809285451559,
+      "diff_f1_ci_low": -0.004049231063342129,
+      "diff_f1_ci_high": 0.10671278487489785,
+      "ic_incluye_cero": true,
+      "solo_a_acierta": 29,
+      "solo_b_acierta": 20,
+      "mcnemar_p_exacto": 0.2528697301676033
+    },
+    {
+      "a": "Fusión multimodal",
+      "b": "ResNet50",
+      "diff_accuracy": 0.08333333333333326,
+      "diff_f1_macro": 0.11610955938450218,
+      "diff_f1_ci_low": 0.06114667474861295,
+      "diff_f1_ci_high": 0.15851595657158243,
+      "ic_incluye_cero": false,
+      "solo_a_acierta": 29,
+      "solo_b_acierta": 5,
+      "mcnemar_p_exacto": 3.8558151572942734e-05
+    },
+    {
+      "a": "Fusión multimodal",
+      "b": "EfficientNet-B0",
+      "diff_accuracy": 0.05208333333333326,
+      "diff_f1_macro": 0.06042146652998659,
+      "diff_f1_ci_low": 0.024649619559825663,
+      "diff_f1_ci_high": 0.10045647606636122,
+      "ic_incluye_cero": false,
+      "solo_a_acierta": 20,
+      "solo_b_acierta": 5,
+      "mcnemar_p_exacto": 0.004077315330505371
+    }
+  ],
+  "calibracion": {
+    "ResNet50": {
+      "ece_10_bins": 0.07573518966240857,
+      "bins": [
+        {
+          "bin": "0.2-0.3",
+          "n": 4,
+          "confianza_media": 0.2729242726875137,
+          "exactitud": 0.5
+        },
+        {
+          "bin": "0.3-0.4",
+          "n": 9,
+          "confianza_media": 0.3510455113804577,
+          "exactitud": 0.1111111111111111
+        },
+        {
+          "bin": "0.4-0.5",
+          "n": 22,
+          "confianza_media": 0.44355102262961954,
+          "exactitud": 0.2727272727272727
+        },
+        {
+          "bin": "0.5-0.6",
+          "n": 18,
+          "confianza_media": 0.5474962516769186,
+          "exactitud": 0.4444444444444444
+        },
+        {
+          "bin": "0.6-0.7",
+          "n": 17,
+          "confianza_media": 0.6437034035231274,
+          "exactitud": 0.4117647058823529
+        },
+        {
+          "bin": "0.7-0.8",
+          "n": 15,
+          "confianza_media": 0.7330715137048817,
+          "exactitud": 0.6
+        },
+        {
+          "bin": "0.8-0.9",
+          "n": 31,
+          "confianza_media": 0.8532723739619514,
+          "exactitud": 0.7096774193548387
+        },
+        {
+          "bin": "0.9-1.0",
+          "n": 172,
+          "confianza_media": 0.9810493774696312,
+          "exactitud": 0.9651162790697675
+        }
+      ]
+    },
+    "EfficientNet-B0": {
+      "ece_10_bins": 0.041119589794598115,
+      "bins": [
+        {
+          "bin": "0.2-0.3",
+          "n": 11,
+          "confianza_media": 0.2583930532055682,
+          "exactitud": 0.09090909090909091
+        },
+        {
+          "bin": "0.3-0.4",
+          "n": 4,
+          "confianza_media": 0.3423488573880724,
+          "exactitud": 0.0
+        },
+        {
+          "bin": "0.4-0.5",
+          "n": 20,
+          "confianza_media": 0.4477137857110516,
+          "exactitud": 0.35
+        },
+        {
+          "bin": "0.5-0.6",
+          "n": 19,
+          "confianza_media": 0.5469612047731763,
+          "exactitud": 0.3157894736842105
+        },
+        {
+          "bin": "0.6-0.7",
+          "n": 15,
+          "confianza_media": 0.6581178946726715,
+          "exactitud": 0.6666666666666666
+        },
+        {
+          "bin": "0.7-0.8",
+          "n": 12,
+          "confianza_media": 0.7524010718139141,
+          "exactitud": 0.6666666666666666
+        },
+        {
+          "bin": "0.8-0.9",
+          "n": 30,
+          "confianza_media": 0.8521890468376776,
+          "exactitud": 0.8333333333333334
+        },
+        {
+          "bin": "0.9-1.0",
+          "n": 177,
+          "confianza_media": 0.9805732677644752,
+          "exactitud": 0.9774011299435028
+        }
+      ]
+    },
+    "Ensemble": {
+      "ece_10_bins": 0.053193489035689094,
+      "bins": [
+        {
+          "bin": "0.2-0.3",
+          "n": 10,
+          "confianza_media": 0.25046861310924273,
+          "exactitud": 0.3
+        },
+        {
+          "bin": "0.3-0.4",
+          "n": 18,
+          "confianza_media": 0.35401394859369006,
+          "exactitud": 0.3333333333333333
+        },
+        {
+          "bin": "0.4-0.5",
+          "n": 25,
+          "confianza_media": 0.45286480710005983,
+          "exactitud": 0.56
+        },
+        {
+          "bin": "0.5-0.6",
+          "n": 20,
+          "confianza_media": 0.5556351755055953,
+          "exactitud": 0.7
+        },
+        {
+          "bin": "0.6-0.7",
+          "n": 19,
+          "confianza_media": 0.6313102000097012,
+          "exactitud": 0.7894736842105263
+        },
+        {
+          "bin": "0.7-0.8",
+          "n": 17,
+          "confianza_media": 0.743590400192379,
+          "exactitud": 0.9411764705882353
+        },
+        {
+          "bin": "0.8-0.9",
+          "n": 20,
+          "confianza_media": 0.8563350865394677,
+          "exactitud": 0.9
+        },
+        {
+          "bin": "0.9-1.0",
+          "n": 159,
+          "confianza_media": 0.9770495854053963,
+          "exactitud": 0.9874213836477987
+        }
+      ]
+    },
+    "Fusión multimodal": {
+      "ece_10_bins": 0.03983563407588577,
+      "bins": [
+        {
+          "bin": "0.2-0.3",
+          "n": 7,
+          "confianza_media": 0.24748573501059518,
+          "exactitud": 0.5714285714285714
+        },
+        {
+          "bin": "0.3-0.4",
+          "n": 12,
+          "confianza_media": 0.35611990947383965,
+          "exactitud": 0.5833333333333334
+        },
+        {
+          "bin": "0.4-0.5",
+          "n": 16,
+          "confianza_media": 0.4541576600432653,
+          "exactitud": 0.375
+        },
+        {
+          "bin": "0.5-0.6",
+          "n": 11,
+          "confianza_media": 0.5477853845891327,
+          "exactitud": 0.36363636363636365
+        },
+        {
+          "bin": "0.6-0.7",
+          "n": 17,
+          "confianza_media": 0.6415585166980885,
+          "exactitud": 0.6470588235294118
+        },
+        {
+          "bin": "0.7-0.8",
+          "n": 15,
+          "confianza_media": 0.7629216781493888,
+          "exactitud": 0.8
+        },
+        {
+          "bin": "0.8-0.9",
+          "n": 25,
+          "confianza_media": 0.8564178520435548,
+          "exactitud": 0.8
+        },
+        {
+          "bin": "0.9-1.0",
+          "n": 185,
+          "confianza_media": 0.9844660191160114,
+          "exactitud": 0.9783783783783784
+        }
+      ]
+    }
+  },
+  "nota": "Mismas particiones (StratifiedGroupKFold por user_id, semilla 42) y mismos embeddings para las cuatro variantes; diferencias descriptivas con IC bootstrap pareado y McNemar exacto."
+}
