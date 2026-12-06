@@ -1,0 +1,76 @@
+{
+  "n_test": 288,
+  "n_boot": 2000,
+  "seed": 42,
+  "tabla": [
+    {
+      "modelo": "Ensemble",
+      "accuracy": 0.84375,
+      "f1_macro": 0.8194631266161542,
+      "cv_f1_media": 0.7453179901325484,
+      "cv_f1_sd": 0.04717763691589244,
+      "cv_f1_pliegues": [
+        0.7300374194770746,
+        0.7887808371855025,
+        0.7802893527374551,
+        0.6715320749036571,
+        0.7559502663590528
+      ]
+    },
+    {
+      "modelo": "Concatenación sin contexto",
+      "accuracy": 0.8402777777777778,
+      "f1_macro": 0.8319311284357973,
+      "cv_f1_media": 0.738596533272491,
+      "cv_f1_sd": 0.05324529624616707,
+      "cv_f1_pliegues": [
+        0.722643581054776,
+        0.7686724525943592,
+        0.7961511758107813,
+        0.6563906499250427,
+        0.7491248069774957
+      ]
+    },
+    {
+      "modelo": "Fusión multimodal",
+      "accuracy": 0.8506944444444444,
+      "f1_macro": 0.8439897455397931,
+      "cv_f1_media": 0.7384714465968937,
+      "cv_f1_sd": 0.049124015794289703,
+      "cv_f1_pliegues": [
+        0.7253222483599289,
+        0.7650555027198029,
+        0.788005660813611,
+        0.6604204426850585,
+        0.7535533784060672
+      ]
+    }
+  ],
+  "comparaciones_pareadas": [
+    {
+      "a": "Concatenación sin contexto",
+      "b": "Ensemble",
+      "diff_accuracy": -0.00347222222222221,
+      "diff_f1_macro": 0.012468001819643137,
+      "diff_f1_ci_low": -0.028240343272465385,
+      "diff_f1_ci_high": 0.05498063966252501,
+      "diff_cv_f1_media": -0.006721456860057429,
+      "solo_a_acierta": 9,
+      "solo_b_acierta": 10,
+      "mcnemar_p_exacto": 1.0
+    },
+    {
+      "a": "Fusión multimodal",
+      "b": "Concatenación sin contexto",
+      "diff_accuracy": 0.01041666666666663,
+      "diff_f1_macro": 0.012058617103995806,
+      "diff_f1_ci_low": 0.0,
+      "diff_f1_ci_high": 0.02767500734529652,
+      "diff_cv_f1_media": -0.0001250866755972968,
+      "solo_a_acierta": 3,
+      "solo_b_acierta": 0,
+      "mcnemar_p_exacto": 0.25
+    }
+  ],
+  "interpretacion": "Concatenación sin contexto − Ensemble = efecto del mecanismo de fusión de imagen; Fusión multimodal − Concatenación sin contexto = efecto del contexto (mes y coordenadas)."
+}
