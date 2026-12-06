@@ -1,0 +1,323 @@
+{
+  "proyecto": "PRJ-14 BioObserva IA",
+  "fuente_casos": "Artículo — tabla de casos de prueba CP-01 a CP-06",
+  "fecha": "2026-12-05T19:14:56",
+  "resumen": {
+    "total": 6,
+    "aprobados": 6,
+    "fallidos": 0
+  },
+  "casos": [
+    {
+      "caso": "CP-01",
+      "datos_entrada": {
+        "foto": null,
+        "observador": "ciudadano_cp01",
+        "latitud": -8.1116,
+        "longitud": -79.0288,
+        "fecha": "2026-12-05",
+        "accion": "Analizar y registrar"
+      },
+      "resultado_esperado": "El sistema no registra la observación; solicita corrección indicando que falta la foto (campo obligatorio).",
+      "resultado_obtenido": {
+        "bloqueado_antes_de_persistir": true,
+        "mensaje_sistema": "Suba una foto o cargue un ejemplo.",
+        "observaciones_antes": 3,
+        "observaciones_despues": 3,
+        "registro_creado": false,
+        "regla_codigo": "views/registrar.py: if img is None -> st.error(...); st.stop()"
+      },
+      "estado": "APROBADO",
+      "evidencia": [
+        "E:\\MAESTRIA UNT\\CICLO II\\SANTOS\\biodiversity-platform\\STREAMLIT\\reports\\evidencia_cp\\CP01_evidencia.json"
+      ],
+      "notas": "Campo obligatorio evaluado: evidencia fotográfica.",
+      "fecha_ejecucion": "2026-12-05T19:14:51"
+    },
+    {
+      "caso": "CP-02",
+      "datos_entrada": {
+        "fecha_invalida": "31/02/2024",
+        "formato_admitido_ui": "date_input de Streamlit (objeto date → ISO YYYY-MM-DD)",
+        "formato_admitido_motor": "ISO-8601 (datetime.fromisoformat)"
+      },
+      "resultado_esperado": "El sistema rechaza el valor o solicita corrección según la regla documentada (formato de fecha válido).",
+      "resultado_obtenido": {
+        "ui_date_input_impide_fecha_invalida": true,
+        "motor_fromisoformat_rechaza_DDMMYYYY": true,
+        "error_motor": "Invalid isoformat string: '31/02/2024'",
+        "motor_rechaza_ISO_con_dia_invalido": true,
+        "error_iso": "day is out of range for month",
+        "regla_codigo": "views/registrar.py usa st.date_input; core/inference.py usa fromisoformat"
+      },
+      "estado": "APROBADO",
+      "evidencia": [
+        "E:\\MAESTRIA UNT\\CICLO II\\SANTOS\\biodiversity-platform\\STREAMLIT\\reports\\evidencia_cp\\CP02_evidencia.json"
+      ],
+      "notas": "",
+      "fecha_ejecucion": "2026-12-05T19:14:51"
+    },
+    {
+      "caso": "CP-03",
+      "datos_entrada": {
+        "latitud_invalida": 120.0,
+        "longitud_invalida": -200.0,
+        "limites_ui": {
+          "lat": [
+            -90.0,
+            90.0
+          ],
+          "lon": [
+            -180.0,
+            180.0
+          ]
+        }
+      },
+      "resultado_esperado": "El sistema identifica el valor como inválido.",
+      "resultado_obtenido": {
+        "latitud_120_dentro_de_rango": false,
+        "longitud_m200_dentro_de_rango": false,
+        "ui_number_input_min_max": {
+          "latitud": "min_value=-90.0, max_value=90.0",
+          "longitud": "min_value=-180.0, max_value=180.0",
+          "archivo": "views/registrar.py"
+        },
+        "identificado_como_invalido": true
+      },
+      "estado": "APROBADO",
+      "evidencia": [
+        "E:\\MAESTRIA UNT\\CICLO II\\SANTOS\\biodiversity-platform\\STREAMLIT\\reports\\evidencia_cp\\CP03_evidencia.json"
+      ],
+      "notas": "Validación estructural de rango WGS84 en el formulario.",
+      "fecha_ejecucion": "2026-12-05T19:14:51"
+    },
+    {
+      "caso": "CP-04",
+      "datos_entrada": {
+        "foto": "E:\\MAESTRIA UNT\\CICLO II\\SANTOS\\biodiversity-platform\\STREAMLIT\\data\\images\\172454564.jpg",
+        "especie_real_test": "Zenaida meloda",
+        "coordenadas_fuera_ambito": {
+          "lat": -20.0,
+          "lon": 80.0
+        },
+        "ambito": "KDE haversine por especie (Perú / distribución observada en iNaturalist)",
+        "umbral_alerta": "percentil geográfico < 2"
+      },
+      "resultado_esperado": "El sistema deriva el registro a revisión o lo marca según la política del proyecto (alerta de ubicación atípica / prioridad de revisión).",
+      "resultado_obtenido": {
+        "id_observacion": 4,
+        "estado": "Pendiente",
+        "geo_percentil": 0.0,
+        "alertas": [
+          "Ubicación atípica para Zonotrichia capensis (percentil 0.0 de su distribución)",
+          "Baja probabilidad de alcanzar grado de investigación (9%)"
+        ],
+        "recomendacion": "Revisión experta prioritaria",
+        "prioridad": 46.959120018018616,
+        "alerta_ubicacion_atipica": true,
+        "derivado_a_revision": true
+      },
+      "estado": "APROBADO",
+      "evidencia": [
+        "E:\\MAESTRIA UNT\\CICLO II\\SANTOS\\biodiversity-platform\\STREAMLIT\\reports\\evidencia_cp\\CP04_evidencia.json"
+      ],
+      "notas": "Registro #4 quedó Pendiente con alerta geográfica.",
+      "fecha_ejecucion": "2026-12-05T19:14:55"
+    },
+    {
+      "caso": "CP-05",
+      "datos_entrada": {
+        "foto": "E:\\MAESTRIA UNT\\CICLO II\\SANTOS\\biodiversity-platform\\STREAMLIT\\data\\images\\172454564.jpg",
+        "propuesta_ciudadana": null,
+        "confianza_baja_forzada": false,
+        "politica": "La IA sugiere, pero el estado solo cambia con validador humano"
+      },
+      "resultado_esperado": "El registro permanece como propuesta o pendiente de revisión; no se confirma automáticamente.",
+      "resultado_obtenido": {
+        "id_observacion": 5,
+        "estado": "Pendiente",
+        "ia_especie_sugerida": "Zenaida meloda",
+        "ia_confianza": 0.9897654776025268,
+        "umbral_confianza": 0.8899999999999999,
+        "especie_validada": null,
+        "confirmacion_automatica": false,
+        "permanece_pendiente": true
+      },
+      "estado": "APROBADO",
+      "evidencia": [
+        "E:\\MAESTRIA UNT\\CICLO II\\SANTOS\\biodiversity-platform\\STREAMLIT\\reports\\evidencia_cp\\CP05_evidencia.json"
+      ],
+      "notas": "Incluso con alta confianza la IA no escribe estado Validada.",
+      "fecha_ejecucion": "2026-12-05T19:14:56"
+    },
+    {
+      "caso": "CP-06",
+      "datos_entrada": {
+        "id_observacion": 5,
+        "validador": "experto_unt_cp06",
+        "accion": "Validar",
+        "especie_validada": "Zenaida meloda",
+        "comentario_justificacion": "CP-06: evidencia fotográfica coherente con la sugerencia de IA; se acepta."
+      },
+      "resultado_esperado": "Se registra actor, fecha, acción y justificación.",
+      "resultado_obtenido": {
+        "antes": {
+          "estado": "Pendiente",
+          "validador": null,
+          "validado_en": null,
+          "comentario": null,
+          "especie_validada": null
+        },
+        "despues": {
+          "estado": "Validada",
+          "validador": "experto_unt_cp06",
+          "validado_en": "2026-12-05T19:14:56",
+          "comentario": "CP-06: evidencia fotográfica coherente con la sugerencia de IA; se acepta.",
+          "especie_validada": "Zenaida meloda"
+        },
+        "actor_registrado": true,
+        "fecha_registrada": true,
+        "accion_registrada": true,
+        "justificacion_registrada": true
+      },
+      "estado": "APROBADO",
+      "evidencia": [
+        "E:\\MAESTRIA UNT\\CICLO II\\SANTOS\\biodiversity-platform\\STREAMLIT\\reports\\evidencia_cp\\CP06_evidencia.json"
+      ],
+      "notas": "Persistencia SQLite: validador, validado_en, estado, comentario.",
+      "fecha_ejecucion": "2026-12-05T19:14:56"
+    }
+  ],
+  "snapshot_db": [
+    {
+      "id": 5,
+      "creado_en": "2026-12-05T19:14:56",
+      "observador": "ciudadano_cp05",
+      "especie_propuesta": null,
+      "fecha_observacion": "2023-07-03",
+      "latitud": -15.5930030361,
+      "longitud": -71.9481234625,
+      "precision_m": 15.0,
+      "descripcion": "CP-05",
+      "imagen": "E:\\MAESTRIA UNT\\CICLO II\\SANTOS\\biodiversity-platform\\STREAMLIT\\data\\images\\172454564.jpg",
+      "ia_especie": "Zenaida meloda",
+      "ia_confianza": 0.9897654776025268,
+      "ia_top5": "[[\"Zenaida meloda\", 0.9897654776025268], [\"Columbina cruziana\", 0.0026036943281128578], [\"Zonotrichia capensis\", 0.00241345519975883], [\"Zenaida auriculata\", 0.0015683454348424262], [\"Cathartes aura\", 0.0008450219740657232]]",
+      "ia_prob_rg": 0.8835400622765691,
+      "ia_geo_percentil": 0.8547008547008548,
+      "ia_similitud": 0.6625199913978577,
+      "ia_alertas": "[\"Ubicación atípica para Zenaida meloda (percentil 0.9 de su distribución)\"]",
+      "ia_prioridad": 23.149939168044533,
+      "ia_recomendacion": "Revisión estándar",
+      "estado": "Validada",
+      "especie_validada": "Zenaida meloda",
+      "validador": "experto_unt_cp06",
+      "validado_en": "2026-12-05T19:14:56",
+      "comentario": "CP-06: evidencia fotográfica coherente con la sugerencia de IA; se acepta."
+    },
+    {
+      "id": 4,
+      "creado_en": "2026-12-05T19:14:55",
+      "observador": "ciudadano_cp04",
+      "especie_propuesta": null,
+      "fecha_observacion": "2023-07-03",
+      "latitud": -20.0,
+      "longitud": 80.0,
+      "precision_m": 15.0,
+      "descripcion": "CP-04",
+      "imagen": "E:\\MAESTRIA UNT\\CICLO II\\SANTOS\\biodiversity-platform\\STREAMLIT\\data\\images\\172454564.jpg",
+      "ia_especie": "Zonotrichia capensis",
+      "ia_confianza": 0.8947392164979222,
+      "ia_top5": "[[\"Zonotrichia capensis\", 0.8947392164979222], [\"Zenaida auriculata\", 0.09754260209364873], [\"Cathartes aura\", 0.002709727657366496], [\"Zenaida meloda\", 0.0018530325160110556], [\"Tyrannus melancholicus\", 0.0014172817752720456]]",
+      "ia_prob_rg": 0.09005245288258014,
+      "ia_geo_percentil": 0.0,
+      "ia_similitud": 0.5525375604629517,
+      "ia_alertas": "[\"Ubicación atípica para Zonotrichia capensis (percentil 0.0 de su distribución)\", \"Baja probabilidad de alcanzar grado de investigación (9%)\"]",
+      "ia_prioridad": 46.959120018018616,
+      "ia_recomendacion": "Revisión experta prioritaria",
+      "estado": "Pendiente",
+      "especie_validada": null,
+      "validador": null,
+      "validado_en": null,
+      "comentario": null
+    },
+    {
+      "id": 3,
+      "creado_en": "2026-11-22T08:42:48",
+      "observador": "ciudadano_demo",
+      "especie_propuesta": null,
+      "fecha_observacion": "2026-11-22",
+      "latitud": -8.1116,
+      "longitud": -79.0288,
+      "precision_m": 15.0,
+      "descripcion": "",
+      "imagen": "E:\\MAESTRIA UNT\\CICLO II\\SANTOS\\biodiversity-platform\\STREAMLIT\\data\\uploads\\obs_20261122_084234_497612.jpg",
+      "ia_especie": "Cathartes aura",
+      "ia_confianza": 0.9991234203353478,
+      "ia_top5": "[[\"Cathartes aura\", 0.9991234203353478], [\"Coragyps atratus\", 0.000681833644605591], [\"Columba livia\", 9.70971539179617e-05], [\"Zenaida auriculata\", 3.17791738787751e-05], [\"Pyrocephalus rubinus\", 1.5770197775127848e-05]]",
+      "ia_prob_rg": 0.9036528601115407,
+      "ia_geo_percentil": 1.1111111111111112,
+      "ia_similitud": 0.7479577660560608,
+      "ia_alertas": "[\"Ubicación atípica para Cathartes aura (percentil 1.1 de su distribución)\"]",
+      "ia_prioridad": 22.22151946157535,
+      "ia_recomendacion": "Revisión estándar",
+      "estado": "Pendiente",
+      "especie_validada": null,
+      "validador": null,
+      "validado_en": null,
+      "comentario": null
+    },
+    {
+      "id": 2,
+      "creado_en": "2026-11-15T12:42:08",
+      "observador": "ciudadano_demo",
+      "especie_propuesta": null,
+      "fecha_observacion": "2026-11-15",
+      "latitud": -8.1116,
+      "longitud": -79.0288,
+      "precision_m": 15.0,
+      "descripcion": "",
+      "imagen": "E:\\MAESTRIA UNT\\CICLO II\\SANTOS\\biodiversity-platform\\STREAMLIT\\data\\uploads\\obs_20261115_124207_914231.jpg",
+      "ia_especie": "Zenaida meloda",
+      "ia_confianza": 0.9945059509914617,
+      "ia_top5": "[[\"Zenaida meloda\", 0.9945059509914617], [\"Larosterna inca\", 0.0030451695552036646], [\"Columba livia\", 0.0011518977588286612], [\"Cathartes aura\", 0.00042249614211276536], [\"Columbina cruziana\", 0.00032516904052627606]]",
+      "ia_prob_rg": 0.9026988873781099,
+      "ia_geo_percentil": 15.384615384615385,
+      "ia_similitud": 0.7124856114387512,
+      "ia_alertas": "[]",
+      "ia_prioridad": 19.57536669896571,
+      "ia_recomendacion": "Consistente: validación rápida sugerida",
+      "estado": "Validada",
+      "especie_validada": "Zenaida meloda",
+      "validador": "experto_unt",
+      "validado_en": "2026-11-22T08:43:31",
+      "comentario": ""
+    },
+    {
+      "id": 1,
+      "creado_en": "2026-11-15T12:31:52",
+      "observador": "ciudadano_demo",
+      "especie_propuesta": null,
+      "fecha_observacion": "2023-09-20",
+      "latitud": -6.4832852847,
+      "longitud": -76.3804171921,
+      "precision_m": 68.0,
+      "descripcion": "",
+      "imagen": "E:\\MAESTRIA UNT\\CICLO II\\SANTOS\\biodiversity-platform\\STREAMLIT\\data\\uploads\\obs_20261115_123151_708127.jpg",
+      "ia_especie": "Sicalis flaveola",
+      "ia_confianza": 0.9989730848508196,
+      "ia_top5": "[[\"Sicalis flaveola\", 0.9989730848508196], [\"Tyrannus melancholicus\", 0.0008093815158980001], [\"Pyrocephalus rubinus\", 6.114563945505181e-05], [\"Dives warczewiczi\", 5.969639534525187e-05], [\"Austrocylindropuntia subulata\", 2.3013969667361422e-05]]",
+      "ia_prob_rg": 0.8830710098807484,
+      "ia_geo_percentil": 3.0,
+      "ia_similitud": 0.7133772373199463,
+      "ia_alertas": "[\"Ubicación atípica para Sicalis flaveola (percentil 3.0 de su distribución)\"]",
+      "ia_prioridad": 22.364301358948506,
+      "ia_recomendacion": "Revisión estándar",
+      "estado": "Validada",
+      "especie_validada": "Sicalis flaveola",
+      "validador": "experto_unt",
+      "validado_en": "2026-11-15T12:32:28",
+      "comentario": ""
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "entrada": {
+    "latitud_invalida": 120.0,
+    "longitud_invalida": -200.0,
+    "limites_ui": {
+      "lat": [
+        -90.0,
+        90.0
+      ],
+      "lon": [
+        -180.0,
+        180.0
+      ]
+    }
+  },
+  "obtenido": {
+    "latitud_120_dentro_de_rango": false,
+    "longitud_m200_dentro_de_rango": false,
+    "ui_number_input_min_max": {
+      "latitud": "min_value=-90.0, max_value=90.0",
+      "longitud": "min_value=-180.0, max_value=180.0",
+      "archivo": "views/registrar.py"
+    },
+    "identificado_como_invalido": true
+  }
+}

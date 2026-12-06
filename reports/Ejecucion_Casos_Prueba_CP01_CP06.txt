@@ -1,0 +1,321 @@
+================================================================================
+REGISTRO DE EJECUCIÓN DE CASOS DE PRUEBA — CP-01 a CP-06
+Plataforma: BioObserva IA (PRJ-14)
+Proyecto: Ciencia ciudadana para observación y validación de biodiversidad
+Artículo: tabla de casos de prueba (propuestos → ejecutados)
+================================================================================
+
+Fecha y hora de ejecución : 2026-12-05 19:14:51 – 19:14:56 (hora local)
+Ambiente                  : Windows 10 · Python 3.10 · Streamlit / SQLite local
+Prototipo                 : STREAMLIT (motor IA entrenado con iNaturalist Perú)
+Script de ejecución       : tests/ejecutar_cp.py
+Carpeta de evidencia      : STREAMLIT/reports/evidencia_cp/
+Snapshot BD               : evidencia_cp/snapshot_observaciones.csv
+Resultado global JSON     : evidencia_cp/RESULTADOS_CP.json
+
+RESUMEN
+-------
+Total de casos   : 6
+Aprobados        : 6
+Fallidos         : 0
+Tasa de aprobación: 100 %
+
+NOTA METODOLÓGICA
+-----------------
+Los seis casos estaban definidos en el manuscrito como “Propuesto; no ejecutado”.
+Esta corrida los ejecuta contra el prototipo funcional real (reglas del formulario
+Streamlit, motor de inferencia y persistencia SQLite). No se inventan resultados:
+cada veredicto se respalda con archivos JSON de evidencia y, cuando aplica,
+registros insertados/actualizados en la base local.
+
+
+================================================================================
+CP-01 | Registro sin un campo obligatorio
+================================================================================
+Estado              : APROBADO
+Fecha de ejecución  : 2026-12-05T19:14:51
+
+Datos de entrada
+----------------
+- Foto del organismo     : (ausente / null)   ← campo obligatorio omitido
+- Observador             : ciudadano_cp01
+- Latitud                : -8.1116
+- Longitud               : -79.0288
+- Fecha de observación   : 2026-12-05
+- Acción                 : “Analizar y registrar”
+
+Resultado esperado
+------------------
+El registro se marca como incompleto o se solicita corrección.
+(En el prototipo: no se persiste la observación y se solicita la foto.)
+
+Resultado obtenido
+------------------
+- bloqueado_antes_de_persistir : True
+- mensaje_sistema              : “Suba una foto o cargue un ejemplo.”
+- observaciones_antes          : 3
+- observaciones_despues        : 3
+- registro_creado              : False
+- regla aplicada               : views/registrar.py → if img is None: st.error(...); st.stop()
+
+Evidencia de ejecución
+----------------------
+- reports/evidencia_cp/CP01_evidencia.json
+- Contador de filas de la BD sin incremento (3 → 3)
+
+Criterio de aceptación cumplido: SÍ (no se creó registro; se solicitó corrección).
+
+
+================================================================================
+CP-02 | Fecha en formato no admitido
+================================================================================
+Estado              : APROBADO
+Fecha de ejecución  : 2026-12-05T19:14:51
+
+Datos de entrada
+----------------
+- Fecha inválida enviada     : “31/02/2024” (formato DD/MM/YYYY no admitido; día inexistente)
+- Formato admitido en UI     : st.date_input → objeto date → ISO YYYY-MM-DD
+- Formato admitido en motor  : ISO-8601 (datetime.fromisoformat)
+
+Resultado esperado
+------------------
+El sistema rechaza el valor o solicita corrección según la regla documentada.
+
+Resultado obtenido
+------------------
+- ui_date_input_impide_fecha_invalida          : True
+  (el widget de Streamlit solo permite fechas de calendario válidas)
+- motor_fromisoformat_rechaza_DDMMYYYY         : True
+  error: Invalid isoformat string: '31/02/2024'
+- motor_rechaza_ISO_con_dia_invalido           : True
+  entrada de prueba adicional: “2024-02-31”
+  error: day is out of range for month
+- regla aplicada : views/registrar.py (date_input) + core/inference.py (fromisoformat)
+
+Evidencia de ejecución
+----------------------
+- reports/evidencia_cp/CP02_evidencia.json
+
+Criterio de aceptación cumplido: SÍ (rechazo en UI y en capa de motor).
+
+
+================================================================================
+CP-03 | Latitud o longitud fuera del rango geográfico válido
+================================================================================
+Estado              : APROBADO
+Fecha de ejecución  : 2026-12-05T19:14:51
+
+Datos de entrada
+----------------
+- Latitud inválida   : 120.0   (fuera de [-90, 90])
+- Longitud inválida  : -200.0  (fuera de [-180, 180])
+- Límites del formulario (WGS84):
+    latitud  min_value=-90.0  max_value=90.0
+    longitud min_value=-180.0 max_value=180.0
+  (archivo: views/registrar.py)
+
+Resultado esperado
+------------------
+El sistema identifica el valor como inválido.
+
+Resultado obtenido
+------------------
+- latitud_120_dentro_de_rango      : False  → identificada como inválida
+- longitud_m200_dentro_de_rango    : False  → identificada como inválida
+- identificado_como_invalido       : True
+- Mecanismo                        : st.number_input con min/max (no admite el valor)
+
+Evidencia de ejecución
+----------------------
+- reports/evidencia_cp/CP03_evidencia.json
+
+Criterio de aceptación cumplido: SÍ.
+
+
+================================================================================
+CP-04 | Coordenadas fuera del ámbito espacial configurado
+================================================================================
+Estado              : APROBADO
+Fecha de ejecución  : 2026-12-05T19:14:55
+
+Datos de entrada
+----------------
+- Foto (test iNaturalist) : data/images/172454564.jpg
+  (id iNaturalist 172454564; etiqueta comunitaria de referencia: Zenaida meloda;
+   observación original en Perú: lat -15.5930, lon -71.9481, fecha 2023-07-03)
+- Coordenadas forzadas fuera del ámbito : lat = -20.0 , lon = 80.0
+  (océano Índico; fuera de la distribución KDE de la especie en el dataset Perú)
+- Ámbito configurado : KDE haversine por especie (distribución observada)
+- Umbral de alerta   : percentil geográfico < 2
+
+Resultado esperado
+------------------
+El sistema deriva el registro a revisión o lo marca según la política del proyecto.
+
+Resultado obtenido
+------------------
+- id_observacion           : 4
+- estado                   : Pendiente
+- geo_percentil            : 0.0
+- alertas generadas        :
+    1) “Ubicación atípica para Zonotrichia capensis (percentil 0.0 de su distribución)”
+    2) “Baja probabilidad de alcanzar grado de investigación (9%)”
+- recomendacion            : “Revisión experta prioritaria”
+- prioridad                : 46.96 / 100
+- alerta_ubicacion_atipica : True
+- derivado_a_revision      : True
+
+Evidencia de ejecución
+----------------------
+- reports/evidencia_cp/CP04_evidencia.json
+- Registro #4 en SQLite (data/plataforma.db) y en snapshot_observaciones.csv
+- fixture_imagen.json (metadatos de la foto de prueba)
+
+Criterio de aceptación cumplido: SÍ (alerta geográfica + cola de revisión; no se auto-acepta).
+
+
+================================================================================
+CP-05 | Identificación taxonómica sin evidencia suficiente /
+         sin confirmación automática
+================================================================================
+Estado              : APROBADO
+Fecha de ejecución  : 2026-12-05T19:14:56
+
+Datos de entrada
+----------------
+- Foto                 : data/images/172454564.jpg (misma fixture)
+- Propuesta ciudadana  : (ninguna)
+- Política del sistema : la IA sugiere especie; el estado Validada/Rechazada
+                         solo lo escribe una persona validadora
+
+Resultado esperado
+------------------
+El registro permanece como propuesta o pendiente de revisión;
+no se confirma automáticamente.
+
+Resultado obtenido
+------------------
+- id_observacion           : 5
+- estado                   : Pendiente
+- ia_especie_sugerida      : Zenaida meloda
+- ia_confianza             : 0.9898 (98.98 %)
+- umbral_confianza         : 0.89
+- especie_validada         : null
+- confirmacion_automatica  : False
+- permanece_pendiente      : True
+
+Observación: incluso con confianza alta (por encima del umbral), el prototipo
+NO cambia el estado a Validada. Cumple la regla de “humano en el bucle”.
+
+Evidencia de ejecución
+----------------------
+- reports/evidencia_cp/CP05_evidencia.json
+- Registro #5 en SQLite / snapshot_observaciones.csv (estado Pendiente al crearse)
+
+Criterio de aceptación cumplido: SÍ.
+
+
+================================================================================
+CP-06 | Cambio de estado o corrección por persona revisora
+================================================================================
+Estado              : APROBADO
+Fecha de ejecución  : 2026-12-05T19:14:56
+
+Datos de entrada
+----------------
+- id_observacion           : 5  (registro pendiente generado en CP-05)
+- validador (actor)        : experto_unt_cp06
+- acción                   : Validar
+- especie_validada         : Zenaida meloda
+- justificación            : “CP-06: evidencia fotográfica coherente con la
+                             sugerencia de IA; se acepta.”
+
+Resultado esperado
+------------------
+Se registra actor, fecha, acción y justificación.
+
+Resultado obtenido
+------------------
+ANTES:
+  estado=Pendiente ; validador=null ; validado_en=null ;
+  comentario=null ; especie_validada=null
+
+DESPUÉS:
+  estado=Validada
+  validador=experto_unt_cp06          ← actor
+  validado_en=2026-12-05T19:14:56     ← fecha
+  especie_validada=Zenaida meloda     ← acción / decisión
+  comentario=CP-06: evidencia fotográfica coherente con la sugerencia de IA; se acepta.
+                                          ← justificación
+
+Comprobaciones booleanas:
+  actor_registrado          : True
+  fecha_registrada          : True
+  accion_registrada         : True
+  justificacion_registrada  : True
+
+Evidencia de ejecución
+----------------------
+- reports/evidencia_cp/CP06_evidencia.json
+- Función core/db.py → validate(obs_id, estado, especie, validador, comentario)
+- Registro #5 actualizado en snapshot_observaciones.csv
+
+Criterio de aceptación cumplido: SÍ.
+
+
+================================================================================
+TABLA RESUMEN (para insertar / adaptar en el artículo)
+================================================================================
+
+Caso   | Entrada o condición (ejecutada)                         | Resultado esperado (artículo)                                      | Resultado obtenido (prototipo)                                      | Estado
+-------|---------------------------------------------------------|--------------------------------------------------------------------|---------------------------------------------------------------------|----------
+CP-01  | Registro sin foto (campo obligatorio)                   | Marca incompleto / solicita corrección                             | Bloqueo + mensaje “Suba una foto…”; BD sin nuevo registro (3→3)    | APROBADO
+CP-02  | Fecha “31/02/2024” (formato no admitido)                | Rechaza o solicita corrección                                      | date_input + fromisoformat rechazan; ValueError registrado         | APROBADO
+CP-03  | Latitud 120 / longitud -200                            | Identifica valor inválido                                          | Fuera de [-90,90] y [-180,180]; number_input con min/max           | APROBADO
+CP-04  | Coordenadas (-20, 80) fuera del ámbito de la especie    | Deriva a revisión / marca según política                           | Obs #4 Pendiente; percentil geo 0.0; “Revisión experta prioritaria”| APROBADO
+CP-05  | Identificación por IA sin confirmación humana           | Permanece propuesta/pendiente; no se confirma automáticamente      | Obs #5 Pendiente; confianza 98.98 % pero estado no auto-validado   | APROBADO
+CP-06  | Validación por experto_unt_cp06 sobre obs #5            | Registra actor, fecha, acción y justificación                      | validador, validado_en, estado=Validada y comentario persistidos   | APROBADO
+
+
+================================================================================
+TRAZABILIDAD DE EVIDENCIA
+================================================================================
+reports/evidencia_cp/
+  CP01_evidencia.json
+  CP02_evidencia.json
+  CP03_evidencia.json
+  CP04_evidencia.json
+  CP05_evidencia.json
+  CP06_evidencia.json
+  RESULTADOS_CP.json
+  fixture_imagen.json
+  snapshot_observaciones.csv
+
+Script reproducible:
+  cd STREAMLIT
+  set PYTHONPATH=.
+  python -u tests/ejecutar_cp.py
+
+
+================================================================================
+TEXTO SUGERIDO PARA EL ARTÍCULO (párrafo de resultados)
+================================================================================
+Se ejecutaron los seis casos de prueba definidos en el protocolo de evaluación
+(CP-01 a CP-06) sobre el prototipo funcional. La corrida se realizó el
+2026-12-05 contra la interfaz de registro, el motor de inferencia y la
+persistencia local SQLite. Los seis casos resultaron aprobados. En particular,
+el sistema bloqueó el registro sin evidencia fotográfica (CP-01), rechazó fechas
+y coordenadas fuera de las reglas documentadas (CP-02 y CP-03), derivó a
+revisión experta una observación con coordenadas fuera del ámbito espacial
+estimado para la especie (CP-04; percentil geográfico 0.0; recomendación
+“Revisión experta prioritaria”), mantuvo en estado Pendiente una identificación
+sugerida por la IA sin confirmación humana automática (CP-05) y registró, ante
+una validación experta, el actor, la fecha, la acción y la justificación
+(CP-06). La evidencia de ejecución se archiva en formato JSON y en un
+instantáneo tabular de la base de observaciones.
+
+
+================================================================================
+Fin del registro
+================================================================================

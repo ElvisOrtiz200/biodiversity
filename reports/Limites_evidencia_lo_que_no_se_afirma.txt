@@ -1,0 +1,298 @@
+================================================================================
+LÍMITES DE LA EVIDENCIA — LO QUE NO DEBE AFIRMARSE EN EL ARTÍCULO
+Plataforma: BioObserva IA (PRJ-14)
+Relación con: reports/evidencia_cp/RESULTADOS_CP.json (CP-01 a CP-06)
+Fecha de esta nota: 2026-12-05
+================================================================================
+
+Para qué sirve este texto
+-------------------------
+Los seis casos de prueba comprueban reglas del prototipo (foto obligatoria,
+fecha, coordenadas, alerta geográfica, no auto-confirmación y bitácora del
+validador). Ese JSON no es una evaluación del modelo ni una prueba de
+escala. Lo que sigue está separado en tres grupos, para pegarlo en el
+manuscrito sin fabricar cifras:
+
+  A. No está en el JSON de los CP y tampoco existe en el proyecto.
+     No debe aparecer como resultado.
+  B. No está en el JSON de los CP, pero sí está en otro archivo.
+     Puede citarse solo desde esa fuente, con su diseño y su límite.
+  C. Párrafos listos para la sección de limitaciones.
+
+
+================================================================================
+1. PRECISIÓN REAL DEL MODELO DE IA
+================================================================================
+
+Qué no dice el JSON de los CP
+-----------------------------
+RESULTADOS_CP.json no trae exactitud, F1, AUC, matriz de confusión ni
+intervalo de confianza del clasificador. El campo ia_confianza (por ejemplo
+0.990 en la observación 5, CP-05) es la probabilidad que el modelo asignó a
+una sola foto. No es la precisión del modelo.
+
+Qué sí existe, en otra fuente (no reejecutada en esta nota)
+------------------------------------------------------------
+La evaluación de entrenamiento está guardada aparte:
+
+  STREAMLIT/artifacts/especies_resultados.json
+  STREAMLIT/artifacts/calidad_resultados.json
+
+Clasificador de especies. Modelo desplegado: «Fusión multimodal».
+Conjunto de prueba apartado: 288 imágenes, 20 especies, 1 249 de
+entrenamiento, 1 537 en total, 480 observadores.
+La exactitud usa intervalo de Wilson al 95 %. El F1 macro usa bootstrap
+percentil (semilla 42, 2 000 réplicas, alfa 0.05; config.py).
+
+  Exactitud     0.851   (IC 95 % Wilson: 0.805 – 0.887)
+  F1 macro      0.844   (IC 95 % bootstrap: 0.782 – 0.883)
+  Top-3         0.924
+  Top-5         0.948
+  Kappa         0.842
+  MCC           0.843
+
+Grado de investigación. Modelo elegido en ese artefacto: regresión logística.
+Prueba: 3 001 registros (entrenamiento 11 399; total 14 400; 2 966 usuarios).
+AUC con IC bootstrap.
+
+  AUC           0.922   (IC 95 %: 0.913 – 0.931)
+  Exactitud     0.835   (IC 95 % Wilson: 0.821 – 0.848)
+  F1            0.749   (IC 95 % bootstrap: 0.728 – 0.771)
+
+Estas cifras no salen de CP-01 a CP-06. Si el artículo las usa, la frase
+correcta es que provienen de la evaluación sobre el conjunto de prueba de
+iNaturalist guardada en esos JSON, no de los casos de prueba funcionales.
+
+Afirmación que no debe usarse
+-----------------------------
+«Los casos CP-01 a CP-06 demuestran una precisión del X %».
+«La confianza 0.99 de CP-05 es la exactitud del modelo».
+
+
+================================================================================
+2. EXPERIMENTOS CON ESPECIES VERIFICADAS
+================================================================================
+
+Qué no dice el JSON de los CP
+-----------------------------
+CP-04, CP-05 y CP-06 reutilizan una sola imagen
+(data/images/172454564.jpg). La etiqueta especie_real_test = «Zenaida meloda»
+la escribió el script de prueba (tests/ejecutar_cp.py). No hay en el JSON un
+dictamen de un taxónomo ajeno al autor sobre esa foto.
+
+En CP-04, con coordenadas fuera del ámbito, el motor sugirió
+«Zonotrichia capensis» (confianza 0.895) y levantó alerta geográfica.
+Eso comprueba la regla de ubicación atípica. No es un acierto ni un error
+de identificación medido contra un panel de especialistas.
+
+Qué sí existe, y con qué límite
+-------------------------------
+El artefacto de especies evalúa 20 taxones con las identificaciones que
+llegaron de iNaturalist (Perú, place_id 7513, observaciones 2023-2024).
+Esas etiquetas son las de la plataforma de origen. Este manuscrito no añade
+una revisión taxonómica independiente de ese conjunto de prueba.
+
+Afirmación que no debe usarse
+-----------------------------
+«Se validó la identificación con especies verificadas por especialistas».
+«El experimento de los CP midió el acierto por especie».
+
+
+================================================================================
+3. PRUEBAS DE RENDIMIENTO Y ESCALABILIDAD
+================================================================================
+
+Qué no existe
+-------------
+No hay en el proyecto mediciones de latencia, usuarios concurrentes,
+peticiones por segundo, tamaño de cola ni pruebas de carga. La palabra
+«rendimiento» en core/stats_tests.py compara modelos entre pliegues de
+validación. No mide la escala del software.
+
+El reloj de la corrida de los CP va de 19:14:51 a 19:14:56 del 2026-12-05
+en una sola máquina (Windows 10, Python 3.10, SQLite local). Ese intervalo
+incluye dos inferencias y escrituras en la base. No es un tiempo de
+respuesta y no debe reportarse como benchmark.
+
+Afirmación que no debe usarse
+-----------------------------
+Cualquier cifra de milisegundos, usuarios simultáneos o «el sistema escala».
+
+
+================================================================================
+4. VERSIONES EXACTAS DE TODAS LAS DEPENDENCIAS
+================================================================================
+
+Qué no está en el JSON de los CP
+--------------------------------
+RESULTADOS_CP.json no registra versiones. STREAMLIT/requirements.txt declara
+mínimos (por ejemplo streamlit>=1.40, torch>=2.2), no versiones fijadas.
+No hay un archivo de bloqueo con el árbol completo de dependencias
+transitivas.
+
+Qué sí se midió, en una sola máquina
+------------------------------------
+docs/entorno_tecnologico.md anota lo instalado el 2026-12-05 en
+Windows 10, Python 3.10.0 (intérprete del sistema), para los paquetes
+declarados por la aplicación Streamlit:
+
+  streamlit 1.62.0     pandas 2.2.3        numpy 2.0.2
+  scipy 1.15.2         scikit-learn 1.6.1  statsmodels 0.15.0
+  xgboost 3.2.0        torch 2.10.0        torchvision 0.25.0
+  pillow 11.1.0        plotly 6.9.0        pyarrow 25.0.1
+  requests 2.32.3      joblib 1.4.2        openpyxl 3.1.5
+  fpdf2 2.8.8          pytest 8.4.2
+
+Puede citarse como entorno de esa máquina y de esa fecha. No cubre cada
+librería transitiva ni garantiza la misma combinación en otro equipo.
+La API FastAPI (backend/) y la interfaz frontend/ usan otros entornos
+virtuales; sus versiones están en el mismo documento y no intervienen en
+la corrida de CP-01 a CP-06, que usó STREAMLIT/ y SQLite.
+
+Afirmación que no debe usarse
+-----------------------------
+«El entorno está totalmente reproducido mediante versiones fijadas de todas
+las dependencias».
+
+
+================================================================================
+5. REPOSITORIO PÚBLICO Y CÓDIGO FUENTE VERIFICABLE
+================================================================================
+
+Qué sí hay
+----------
+El remoto git de esta copia es:
+
+  https://github.com/ElvisOrtiz200/biodiversity
+
+La página del repositorio responde de forma pública. La rama local main
+está alineada con origin/main en los commits ya publicados.
+
+Qué no está publicado con la evidencia de los CP
+-------------------------------------------------
+Al cierre de esta nota, estos archivos siguen solo en la máquina local
+(git status: sin seguimiento, no forman parte del commit publicado):
+
+  tests/ejecutar_cp.py
+  reports/evidencia_cp/          (incluye RESULTADOS_CP.json)
+  reports/Ejecucion_Casos_Prueba_CP01_CP06.txt
+  docs/entorno_tecnologico.md
+
+data/plataforma.db está modificada en local y tampoco coincide, por ese
+cambio, con la copia publicada.
+
+Un lector del repositorio público, hoy, no puede abrir la evidencia de
+CP-01 a CP-06 ni repetir esa corrida desde el commit que está en GitHub.
+El artículo puede citar la URL del código publicado. No puede decir que la
+evidencia de los casos de prueba ya es verificable en ese repositorio
+mientras esos archivos no se suban.
+
+Afirmación que no debe usarse
+-----------------------------
+«La evidencia de los casos de prueba está disponible en el repositorio
+público» (todavía no).
+«Cualquier lector puede reproducir CP-01 a CP-06 desde GitHub» (todavía no).
+
+
+================================================================================
+6. VALIDACIÓN INDEPENDIENTE POR ESPECIALISTAS
+================================================================================
+
+Qué muestra el JSON
+-------------------
+CP-06 cambia la observación 5 a estado «Validada». El actor guardado es
+el usuario de prueba «experto_unt_cp06», escrito por el mismo script que
+ejecutó el caso, el 2026-12-05T19:14:56, con el comentario:
+
+  «CP-06: evidencia fotográfica coherente con la sugerencia de IA;
+   se acepta.»
+
+En el snapshot también aparecen validaciones de demostración con el
+usuario «experto_unt» (observaciones 1 y 2). Son cuentas del prototipo,
+no un panel externo.
+
+Qué no existe
+-------------
+No hay acta, nombre de especialista ajeno al equipo, institución revisora
+ni doble ciego. No se calculó, en esta corrida, un kappa entre la IA y un
+experto independiente. El kappa 0.842 del artefacto de especies es el
+acuerdo del clasificador con las etiquetas de iNaturalist en el conjunto
+de prueba, no un acuerdo con especialistas convocados para este artículo.
+
+Afirmación que no debe usarse
+-----------------------------
+«Especialistas independientes validaron las identificaciones».
+«Un experto de la UNT revisó los casos» (el identificador experto_unt_cp06
+es el actor de prueba del script).
+
+
+================================================================================
+C. TEXTO PARA PEGAR EN EL ARTÍCULO (LIMITACIONES)
+================================================================================
+
+Los casos CP-01 a CP-06 evalúan el comportamiento funcional del prototipo
+BioObserva IA: rechazo de una observación sin fotografía, rechazo de una
+fecha no admitida, rechazo de coordenadas fuera del rango WGS84, alerta
+cuando la ubicación cae fuera del ámbito geográfico de la especie sugerida,
+permanencia en estado Pendiente aunque la confianza de la IA sea alta, y
+registro del actor, la fecha y la justificación cuando un usuario de prueba
+marca la observación como Validada. Los seis casos quedaron aprobados en
+la corrida local del 5 de diciembre de 2026. Esa corrida no estima la
+exactitud del clasificador, no constituye un experimento de identificación
+con especies revisadas por especialistas, no mide latencia ni escalabilidad
+y no sustituye una validación independiente.
+
+La probabilidad que el modelo asigna a una fotografía (ia_confianza) no
+debe leerse como precisión del sistema. Las métricas de exactitud, F1, AUC
+e intervalos de confianza proceden de otra evaluación, guardada en los
+artefactos de entrenamiento sobre datos públicos de iNaturalist (Perú,
+2023-2024), y solo pueden citarse desde esa fuente. Las etiquetas de ese
+conjunto son las de iNaturalist; este trabajo no añade una verificación
+taxonómica propia. El entorno de la corrida funcional quedó descrito con
+las versiones instaladas en una máquina Windows 10 con Python 3.10.0;
+requirements.txt fija mínimos, no el árbol completo de dependencias. El
+código publicado en https://github.com/ElvisOrtiz200/biodiversity no incluye,
+en el commit consultado el 5 de diciembre de 2026, la evidencia de CP-01 a
+CP-06 ni el script que la generó. El usuario «experto_unt_cp06» es el actor
+de la prueba automatizada, no un especialista externo.
+
+
+================================================================================
+FRASE CORTA POR CADA PUNTO (si la tabla del artículo pide una línea)
+================================================================================
+
+Precisión del modelo
+  No medida en CP-01 a CP-06. ia_confianza no es exactitud.
+  Cifras de hold-out, si se citan: artifacts/especies_resultados.json
+  y artifacts/calidad_resultados.json.
+
+Especies verificadas
+  No hay experimento de identificación en los CP.
+  Una sola imagen de prueba; la etiqueta la puso el script.
+  Las 20 especies del artefacto usan etiquetas de iNaturalist, sin
+  revisión taxonómica añadida por este estudio.
+
+Rendimiento y escalabilidad
+  No ejecutadas. No hay latencia, concurrencia ni prueba de carga.
+
+Versiones de dependencias
+  No están en el JSON de los CP.
+  Sí hay versiones instaladas el 2026-12-05 en una máquina
+  (docs/entorno_tecnologico.md). No hay bloqueo de todas las
+  dependencias transitivas.
+
+Repositorio público
+  El código publicado está en
+  https://github.com/ElvisOrtiz200/biodiversity
+  La evidencia de los CP y el script de ejecución siguen solo en local
+  y aún no son verificables desde ese repositorio.
+
+Validación por especialistas
+  No realizada. CP-06 usa el usuario de prueba experto_unt_cp06.
+  No hay panel externo ni kappa con un revisor independiente.
+
+================================================================================
+Fin de la nota. No se inventaron métricas, nombres de revisores ni tiempos
+de benchmark. Las cifras de la sección 1 se leyeron de los JSON de
+artefactos ya guardados; no se volvió a entrenar el modelo para esta nota.
+================================================================================

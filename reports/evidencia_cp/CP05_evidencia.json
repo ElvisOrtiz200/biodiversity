@@ -1,0 +1,18 @@
+{
+  "entrada": {
+    "foto": "E:\\MAESTRIA UNT\\CICLO II\\SANTOS\\biodiversity-platform\\STREAMLIT\\data\\images\\172454564.jpg",
+    "propuesta_ciudadana": null,
+    "confianza_baja_forzada": false,
+    "politica": "La IA sugiere, pero el estado solo cambia con validador humano"
+  },
+  "obtenido": {
+    "id_observacion": 5,
+    "estado": "Pendiente",
+    "ia_especie_sugerida": "Zenaida meloda",
+    "ia_confianza": 0.9897654776025268,
+    "umbral_confianza": 0.8899999999999999,
+    "especie_validada": null,
+    "confirmacion_automatica": false,
+    "permanece_pendiente": true
+  }
+}

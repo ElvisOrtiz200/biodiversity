@@ -1,0 +1,25 @@
+{
+  "entrada": {
+    "foto": "E:\\MAESTRIA UNT\\CICLO II\\SANTOS\\biodiversity-platform\\STREAMLIT\\data\\images\\172454564.jpg",
+    "especie_real_test": "Zenaida meloda",
+    "coordenadas_fuera_ambito": {
+      "lat": -20.0,
+      "lon": 80.0
+    },
+    "ambito": "KDE haversine por especie (Perú / distribución observada en iNaturalist)",
+    "umbral_alerta": "percentil geográfico < 2"
+  },
+  "obtenido": {
+    "id_observacion": 4,
+    "estado": "Pendiente",
+    "geo_percentil": 0.0,
+    "alertas": [
+      "Ubicación atípica para Zonotrichia capensis (percentil 0.0 de su distribución)",
+      "Baja probabilidad de alcanzar grado de investigación (9%)"
+    ],
+    "recomendacion": "Revisión experta prioritaria",
+    "prioridad": 46.959120018018616,
+    "alerta_ubicacion_atipica": true,
+    "derivado_a_revision": true
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "entrada": {
+    "fecha_invalida": "31/02/2024",
+    "formato_admitido_ui": "date_input de Streamlit (objeto date → ISO YYYY-MM-DD)",
+    "formato_admitido_motor": "ISO-8601 (datetime.fromisoformat)"
+  },
+  "obtenido": {
+    "ui_date_input_impide_fecha_invalida": true,
+    "motor_fromisoformat_rechaza_DDMMYYYY": true,
+    "error_motor": "Invalid isoformat string: '31/02/2024'",
+    "motor_rechaza_ISO_con_dia_invalido": true,
+    "error_iso": "day is out of range for month",
+    "regla_codigo": "views/registrar.py usa st.date_input; core/inference.py usa fromisoformat"
+  }
+}

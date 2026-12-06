@@ -1,0 +1,6 @@
+﻿id,fecha_registro,observador,especie_sugerida_ia,confianza_ia,probabilidad_grado_investigacion,percentil_geografico,similitud,prioridad_revision,recomendacion,estado,especie_validada,latitud,longitud
+1,2026-11-15T12:31:52,ciudadano_demo,Sicalis flaveola,0.9989730848508196,0.8830710098807484,3.0,0.7133772373199463,22.364301358948506,Revisión estándar,Validada,Sicalis flaveola,-6.4832852847,-76.3804171921
+2,2026-11-15T12:42:08,ciudadano_demo,Zenaida meloda,0.9945059509914617,0.9026988873781099,15.384615384615385,0.7124856114387512,19.57536669896571,Consistente: validación rápida sugerida,Validada,Zenaida meloda,-8.1116,-79.0288
+3,2026-11-22T08:42:48,ciudadano_demo,Cathartes aura,0.9991234203353478,0.9036528601115407,1.1111111111111112,0.7479577660560608,22.22151946157535,Revisión estándar,Pendiente,,-8.1116,-79.0288
+4,2026-12-05T19:14:55,ciudadano_cp04,Zonotrichia capensis,0.8947392164979222,0.09005245288258014,0.0,0.5525375604629517,46.959120018018616,Revisión experta prioritaria,Pendiente,,-20.0,80.0
+5,2026-12-05T19:14:56,ciudadano_cp05,Zenaida meloda,0.9897654776025268,0.8835400622765691,0.8547008547008548,0.6625199913978577,23.149939168044533,Revisión estándar,Validada,Zenaida meloda,-15.5930030361,-71.9481234625

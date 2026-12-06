@@ -1,0 +1,18 @@
+{
+  "entrada": {
+    "foto": null,
+    "observador": "ciudadano_cp01",
+    "latitud": -8.1116,
+    "longitud": -79.0288,
+    "fecha": "2026-12-05",
+    "accion": "Analizar y registrar"
+  },
+  "obtenido": {
+    "bloqueado_antes_de_persistir": true,
+    "mensaje_sistema": "Suba una foto o cargue un ejemplo.",
+    "observaciones_antes": 3,
+    "observaciones_despues": 3,
+    "registro_creado": false,
+    "regla_codigo": "views/registrar.py: if img is None -> st.error(...); st.stop()"
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "entrada": {
+    "id_observacion": 5,
+    "validador": "experto_unt_cp06",
+    "accion": "Validar",
+    "especie_validada": "Zenaida meloda",
+    "comentario_justificacion": "CP-06: evidencia fotográfica coherente con la sugerencia de IA; se acepta."
+  },
+  "obtenido": {
+    "antes": {
+      "estado": "Pendiente",
+      "validador": null,
+      "validado_en": null,
+      "comentario": null,
+      "especie_validada": null
+    },
+    "despues": {
+      "estado": "Validada",
+      "validador": "experto_unt_cp06",
+      "validado_en": "2026-12-05T19:14:56",
+      "comentario": "CP-06: evidencia fotográfica coherente con la sugerencia de IA; se acepta.",
+      "especie_validada": "Zenaida meloda"
+    },
+    "actor_registrado": true,
+    "fecha_registrada": true,
+    "accion_registrada": true,
+    "justificacion_registrada": true
+  }
+}
