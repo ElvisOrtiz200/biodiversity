@@ -1,0 +1,21 @@
+﻿,Apis mellifera,Argiope argentata,Austrocylindropuntia subulata,Cathartes aura,Columba livia,Columbina cruziana,Coragyps atratus,Dives warczewiczi,Larosterna inca,Larus belcheri,Mimus longicaudatus,Nannopterum brasilianum,Nycticorax nycticorax,Passer domesticus,Pyrocephalus rubinus,Sicalis flaveola,Tyrannus melancholicus,Zenaida auriculata,Zenaida meloda,Zonotrichia capensis
+Apis mellifera,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Argiope argentata,0,10,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Austrocylindropuntia subulata,0,0,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Cathartes aura,0,0,0,11,1,0,0,0,0,0,0,0,0,0,0,0,0,0,1,0
+Columba livia,0,0,0,0,8,0,0,0,0,1,0,1,0,0,2,1,0,0,0,0
+Columbina cruziana,0,0,0,0,0,10,0,0,0,0,0,0,0,0,1,0,0,1,0,1
+Coragyps atratus,0,0,0,0,0,0,16,0,0,0,1,0,0,0,0,0,1,0,1,0
+Dives warczewiczi,0,0,0,0,1,1,0,16,0,0,0,0,0,0,0,0,0,0,0,0
+Larosterna inca,0,0,0,0,0,0,0,1,14,0,0,1,1,0,0,0,0,0,0,0
+Larus belcheri,0,0,0,0,0,0,0,0,1,18,0,0,0,0,0,0,0,0,0,0
+Mimus longicaudatus,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,0,0
+Nannopterum brasilianum,0,0,0,0,0,0,0,0,0,1,1,13,0,0,0,0,0,0,0,0
+Nycticorax nycticorax,0,0,0,0,0,0,0,0,0,0,0,1,14,0,0,1,0,0,0,0
+Passer domesticus,0,0,0,0,0,0,0,0,0,0,0,0,0,2,0,0,0,0,0,1
+Pyrocephalus rubinus,0,0,0,0,0,0,0,0,0,0,1,1,0,0,6,0,0,0,0,1
+Sicalis flaveola,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13,1,0,0,0
+Tyrannus melancholicus,0,0,1,0,0,0,0,0,0,0,1,0,0,0,0,0,17,0,0,0
+Zenaida auriculata,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,15,1,0
+Zenaida meloda,0,0,0,0,0,0,0,0,0,0,2,0,0,0,1,0,0,0,10,1
+Zonotrichia capensis,0,0,0,0,1,0,0,0,0,0,0,0,0,0,1,2,1,1,0,16

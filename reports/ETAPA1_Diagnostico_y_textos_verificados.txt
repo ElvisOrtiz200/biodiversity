@@ -1,0 +1,423 @@
+================================================================================
+ETAPA 1 — DIAGNÓSTICO (esperar confirmación antes de Etapa 2 completa)
+Manuscrito: PJ14_ELVIS_STEVE_ORTIZ_CENTURION_ IV.docx
+Prototipo: BioObserva IA (PRJ-14) — carpeta STREAMLIT/
+Fecha de esta nota: 2026-12-06
+================================================================================
+
+INSTRUCCIÓN DE USO
+------------------
+1) Lea la Etapa 1 completa.
+2) Confirme o corrija el inventario.
+3) Solo después pida la Etapa 2 (redacción completa de todas las secciones).
+4) Al final hay un ANEXO con textos YA VERIFICADOS listos para pegar. Puede
+   usarlos ahora si confirma los hallazgos; no inventan métricas nuevas.
+
+
+--------------------------------------------------------------------------------
+A. INVENTARIO DE ARCHIVOS RECIBIDOS / DISPONIBLES
+--------------------------------------------------------------------------------
+
+SÍ disponemos
+
+1. Manuscrito Word versión IV
+   E:\MAESTRIA UNT\CICLO II\SANTOS\ARTICULO PRESENTAR\PJ14_ELVIS_STEVE_ORTIZ_CENTURION_ IV.docx
+
+2. Predicciones por imagen del clasificador (PARCIAL)
+   STREAMLIT\artifacts\especies_test_pred.parquet
+   Columnas: id, image_path, taxon_name (real), user_login, pred, conf
+   n = 288 (coincide con n_test del JSON)
+   FALTA: vector de probabilidades / top-5 por imagen
+
+3. Resultados agregados del clasificador
+   STREAMLIT\artifacts\especies_resultados.json
+   Incluye: métricas, IC de exactitud y F1, matriz de confusión 20×20,
+   classification_report por especie, selective prediction
+
+4. Dataset de 14 400 + script de calidad
+   STREAMLIT\data\raw\observaciones_calidad.parquet
+   STREAMLIT\core\train_quality.py
+   STREAMLIT\core\features.py
+   STREAMLIT\artifacts\calidad_resultados.json
+   Umbral regresión logística (mejor modelo): 0.4149203738687868
+
+5. Script y configuración del clasificador
+   STREAMLIT\entrenar_modelos.py
+   STREAMLIT\core\train_species.py
+   STREAMLIT\core\embeddings.py
+   STREAMLIT\config.py  (SEED=42, TEST_SIZE=0.2, CV_FOLDS=5, N_BOOT=2000)
+
+6. Casos de prueba
+   STREAMLIT\reports\evidencia_cp\RESULTADOS_CP.json
+   STREAMLIT\tests\ejecutar_cp.py
+   STREAMLIT\reports\evidencia_cp\CP01_evidencia.json … CP06_evidencia.json
+
+7. Dependencias y esquema (parcial)
+   STREAMLIT\requirements.txt  (mínimos, no lock)
+   STREAMLIT\docs\entorno_tecnologico.md  (versiones instaladas 2026-12-05)
+   STREAMLIT\core\db.py  (CREATE TABLE observaciones)
+   STREAMLIT\data\plataforma.db
+
+NO disponemos (no se reconstruyen de memoria)
+
+1. Archivo de la revisión con nota 11.89/20 y hallazgos FON-01…FON-08 /
+   FOR-01…FOR-05. Solo existe el PROMPT MAESTRO (plantilla de rúbrica), no
+   el informe ya calificado. → NO VERIFICABLE: falta el .txt/.md de esa
+   revisión pegada.
+
+2. Archivo exportado de partición train/test con columnas
+   (id_observacion, user_id, split). El corte SÍ está en el código
+   (StratifiedGroupKFold) pero no estaba guardado como CSV/JSON.
+
+3. Predicciones con top-5 / probabilidades completas por imagen.
+   → Impide calibración ECE y curva de fiabilidad del clasificador de
+   especies sin reejecutar el entrenamiento o la inferencia de prueba.
+
+4. Resultados de rendimiento (latencia p50/p95, concurrencia).
+   → NO existen en el proyecto.
+
+5. Archivo .bib aparte / plantilla de revista objetivo.
+   → NO VERIFICABLE en esta carpeta.
+
+6. Licencias por imagen (autor, licencia, URL) como archivo listo.
+   → Hay metadatos parciales en los parquet (license_code, photo_url en
+   calidad; el de imágenes depende de columnas del parquet); no hay un
+   manifiesto de atribución listo para publicar.
+
+7. Evidencia CP publicada en GitHub.
+   → Sigue local (el manuscrito IV ya lo declara).
+
+
+VERIFICACIÓN EJECUTADA EN ESTA NOTA (código reproducible)
+---------------------------------------------------------
+Se reconstruyó el split con:
+  StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)
+sobre data/raw/observaciones_imagenes.parquet (misma lógica que
+core/train_species.py).
+
+Resultado:
+  n_train = 1 249 | n_test = 288
+  usuarios train = 382 | usuarios test = 98
+  usuarios en AMBOS = 0  →  no hay fuga por observador
+  Los 288 id de especies_test_pred.parquet coinciden exactamente con
+  el conjunto de prueba reconstruido.
+
+IC de Wilson recalculados (coinciden con el manuscrito IV):
+  Exactitud 245/288 = 0.851 → 0.805–0.887
+  Top-3     266/288 = 0.924 → 0.887–0.949
+  Top-5     273/288 = 0.948 → 0.916–0.968
+
+
+--------------------------------------------------------------------------------
+A (continuación). MAPEO A HALLAZGOS TÍPICOS DE LA REVISIÓN
+--------------------------------------------------------------------------------
+
+Como NO se adjuntó el informe FON/FOR con 11.89/20, se mapean los puntos
+del prompt de corrección a lo que sí/no se puede resolver. Cuando tenga
+el .txt de la revisión, reetiquetamos con los códigos exactos.
+
+| Tema del prompt de corrección | ¿Resolver con lo disponible? | Estado |
+|---|---|---|
+| Fuga de información por usuario | SÍ: verificación arriba; 0 solapamiento | VERIFICADO |
+| Matriz de confusión | SÍ: en especies_resultados.json["confusion"] | VERIFICADO (agregada) |
+| Precision/recall/F1 por especie | SÍ: en especies_resultados.json["report"] | VERIFICADO |
+| IC bootstrap Top-3, Top-5, Kappa, MCC | PARCIAL: Top-3/Top-5 con Wilson desde conteos; Kappa/MCC puntuales en JSON; IC bootstrap de Kappa/MCC y de Top-k NO están en el artefacto | PARCIAL |
+| Calibración ECE del clasificador | NO: falta vector de probs por imagen | NO VERIFICABLE sin reejecutar |
+| Modelo grado de investigación | SÍ: script + JSON (umbral, AUC, calibración Spiegelhalter) | VERIFICADO |
+| Arquitectura multimodal (Tabla 4) | SÍ: train_species.py + embeddings.py + config | VERIFICABLE |
+| Reproducibilidad / release | PARCIAL: código y artefactos locales; CP no en GitHub; sin lockfile | PARCIAL |
+| Pruebas de rendimiento | NO | NO VERIFICABLE (retirar o dejar protocolo vacío) |
+| Novedad / estado del arte | PARCIAL: ya hay Tabla 1 documental; ampliar sin inventar | PARCIAL |
+| Discusión (circularidad, sesgos) | SÍ: redacción; el IV ya lo menciona | VERIFICABLE (texto) |
+| Limpieza [[COMPLETAR]] / anexo editorial | En versión IV: 0 marcadores COMPLETAR/CONFIRMAR; sin “Anexo” de control | YA ATENDIDO en IV |
+
+
+--------------------------------------------------------------------------------
+B. QUÉ FALTA Y QUÉ CONVIENE HACER
+--------------------------------------------------------------------------------
+
+1) Archivo de la revisión 11.89/20 (FON/FOR)
+   Falta: el .md/.txt de esa revisión.
+   Conviene: pegarlo para reasignar códigos y recalcular la nota con la
+   rúbrica exacta. Sin eso, NO se recalcula 11.89 → 14 de forma trazable.
+
+2) Partición exportada
+   Ya no es crítica para “descartar fuga por usuario” (verificación hecha),
+   pero SÍ conviene exportar CSV una vez:
+     id, user_id, taxon_name, split ∈ {train,test}
+   Cómo: ejecutar el mismo StratifiedGroupKFold y guardar.
+
+3) Probabilidades / top-5 por imagen
+   Falta para ECE y curva de fiabilidad del clasificador.
+   Conviene: UNA reejecución de evaluación en test guardando
+     id, y_true, y_pred, p1..p20 o top5_json, conf
+   Mejor eso que retirar Top-3/Top-5 (esas tasas ya están en el JSON).
+
+4) IC bootstrap de Kappa y MCC
+   No están en el artefacto. Conviene script bootstrap sobre
+   especies_test_pred.parquet (solo necesita y_true y y_pred, que SÍ hay).
+
+5) Rendimiento (latencia/concurrencia)
+   No existen. Conviene: retirar cualquier afirmación de rendimiento
+   O dejar tabla vacía + protocolo (el manuscrito IV ya evita inventar
+   latencias).
+
+6) Publicar evidencia CP en GitHub
+   Conviene: commit de tests/ejecutar_cp.py + reports/evidencia_cp/
+   Luego actualizar la frase del manuscrito que dice “pendiente de publicar”.
+
+
+--------------------------------------------------------------------------------
+C. INCONSISTENCIAS TEXTO ↔ ARCHIVOS
+--------------------------------------------------------------------------------
+
+C1. Fuga de información (texto demasiado cauteloso respecto del código)
+    El manuscrito IV dice que “no puede descartarse fuga” / “partición por
+    documentar”. El código usa StratifiedGroupKFold por user_id y la
+    reconstrucción con SEED=42 da 0 usuarios compartidos; además los 288
+    id del parquet de predicciones coinciden con ese test.
+    Acción: sustituir esa cautela por el párrafo VERIFICADO del Anexo
+    (abajo). Estado: VERIFICADO.
+
+C2. Tabla 15 — cifras vs JSON
+    Exactitud 0.851, macro-F1 0.844, Top-3 0.924, Top-5 0.948, kappa 0.842,
+    MCC 0.843, IC Wilson Top-1/Top-3/Top-5: COINCIDEN con el artefacto y
+    con el recálculo Wilson. Estado: VERIFICADO.
+
+C3. Kappa/MCC — IC
+    El manuscrito indica IC no disponible / no bootstrap para kappa y MCC.
+    Correcto: el JSON solo trae el punto. Estado: coherente; se puede
+    completar con script (PENDIENTE DE SU EJECUCIÓN) sin reentrenar.
+
+C4. Calibración del clasificador de especies
+    El manuscrito dice calibración no evaluada para el clasificador.
+    Correcto con los archivos actuales (no hay probs). El modelo de
+    CALIDAD sí tiene calibración en calidad_resultados.json
+    (Spiegelhalter p ≈ 0.820). No confundir ambas.
+
+C5. Evidencia CP “no publicada”
+    Coherente con git status local. Los archivos existen en disco.
+
+C6. n del dataset de imágenes
+    manifest.json: image_dataset.n = 1537; especies_resultados.json: n=1537,
+    n_train=1249, n_test=288. Coherente.
+    calidad: n=14400, n_train=11399, n_test=3001. Coherente.
+
+C7. Figura 4
+    En el manuscrito IV no aparece la etiqueta “Figura 4” (count=0 en el
+    extracto). Hay referencia a Figura 3a junto a Tabla 15. Si la revisión
+    pedía Figura 4 (matriz/calibración), hay que renumerar o crear la
+    figura desde la matriz del JSON — no inventar una figura nueva sin
+    fuente.
+
+C8. Cuatro fuentes de evidencia
+    El resumen habla de cuatro fuentes (diseño; escenario sintético 100;
+    seis CP; dos evaluaciones offline). Mantener esa separación; no mezclar
+    métricas de IA con resultados de CP.
+
+
+================================================================================
+ANEXO — TEXTOS LISTOS PARA PEGAR (solo lo VERIFICADO)
+Confirme la Etapa 1 antes de pedir la Etapa 2 completa.
+================================================================================
+
+------------------------------------------------------------------------
+TEXTO A — Sustituir el párrafo que dice que no se puede descartar la fuga
+Estado: VERIFICADO
+------------------------------------------------------------------------
+
+La partición del clasificador de especies se obtuvo con StratifiedGroupKFold
+(cinco pliegues, aleatorización con semilla 42), de modo que ningún
+observador (user_id) aparece a la vez en entrenamiento y en prueba. La
+reconstrucción de ese corte sobre observaciones_imagenes.parquet produjo
+1 249 imágenes de entrenamiento (382 observadores) y 288 de prueba
+(98 observadores), con cero observadores compartidos. Los identificadores
+del archivo especies_test_pred.parquet coinciden exactamente con el
+conjunto de prueba reconstruido. Por tanto, en esta evaluación no se
+observa fuga de información a nivel de observador. Queda fuera de este
+control la posible similitud visual entre fotografías distintas (casi
+duplicados), que no se midió con un índice de similitud de imagen.
+
+
+------------------------------------------------------------------------
+TEXTO B — Tabla 15 (métricas globales) — cifras verificadas
+Estado: VERIFICADO
+Fuente: artifacts/especies_resultados.json + recálculo Wilson
+------------------------------------------------------------------------
+
+Tabla 15. Métricas del clasificador de especies (fusión multimodal) sobre
+288 imágenes de prueba (20 especies; etiquetas de iNaturalist).
+
+Métrica              Valor    IC 95 %        Método del IC
+Exactitud (Top-1)    0.851    0.805–0.887    Wilson (245/288)
+Macro-F1             0.844    0.782–0.883    Bootstrap (artefacto)
+Top-3                0.924    0.887–0.949    Wilson (266/288)
+Top-5                0.948    0.916–0.968    Wilson (273/288)
+Kappa de Cohen       0.842    —              Puntual (artefacto)
+MCC                  0.843    —              Puntual (artefacto)
+
+Nota. Los intervalos de Kappa y MCC no constan en el artefacto; pueden
+obtenerse por bootstrap sobre especies_test_pred.parquet sin reentrenar.
+La calibración (ECE) del clasificador no es calculable hasta disponer del
+vector de probabilidades por imagen.
+
+
+------------------------------------------------------------------------
+TEXTO C — Métricas por especie (para complementar Tabla 15 o una tabla nueva)
+Estado: VERIFICADO
+Fuente: especies_resultados.json → report
+------------------------------------------------------------------------
+
+Especie                          Precision  Recall   F1     Soporte
+Apis mellifera                   1.000      1.000    1.000  11
+Argiope argentata                1.000      0.909    0.952  11
+Austrocylindropuntia subulata    0.938      1.000    0.968  15
+Cathartes aura                   1.000      0.846    0.917  13
+Columba livia                    0.727      0.615    0.667  13
+Columbina cruziana               0.769      0.769    0.769  13
+Coragyps atratus                 1.000      0.842    0.914  19
+Dives warczewiczi                0.941      0.889    0.914  18
+Larosterna inca                  0.933      0.824    0.875  17
+Larus belcheri                   0.900      0.947    0.923  19
+Mimus longicaudatus              0.625      1.000    0.769  10
+Nannopterum brasilianum          0.765      0.867    0.812  15
+Nycticorax nycticorax            0.933      0.875    0.903  16
+Passer domesticus                1.000      0.667    0.800   3
+Pyrocephalus rubinus             0.545      0.667    0.600   9
+Sicalis flaveola                 0.765      0.929    0.839  14
+Tyrannus melancholicus           0.850      0.895    0.872  19
+Zenaida auriculata               0.882      0.882    0.882  17
+Zenaida meloda                   0.769      0.714    0.741  14
+Zonotrichia capensis             0.800      0.727    0.762  22
+
+Suma de soportes = 288.
+
+
+------------------------------------------------------------------------
+TEXTO D — Subsección modelo de grado de investigación (hechos del artefacto)
+Estado: VERIFICADO
+------------------------------------------------------------------------
+
+El modelo de control de calidad predice si una observación alcanzará el
+grado de investigación (quality_grade == research) a partir de variables
+disponibles en el momento del registro (core/features.py). No usa votos
+comunitarios posteriores. El conjunto tiene 14 400 observaciones
+(11 399 de entrenamiento; 3 001 de prueba; 2 966 usuarios; tasa Research
+Grade = 0.333). El mejor modelo en el artefacto es la regresión logística,
+con umbral 0.415 elegido maximizando el F1 sobre predicciones fuera de
+fold. En prueba: AUC = 0.922 (IC 95 % bootstrap: 0.913–0.931), exactitud =
+0.835 (IC 95 % Wilson: 0.821–0.848), F1 = 0.749 (IC 95 % bootstrap:
+0.728–0.771). La prueba de calibración de Spiegelhalter no rechazó la
+hipótesis de calibración (p ≈ 0.820). Estas cifras describen el artefacto
+offline; no son resultados de CP-01 a CP-06 ni validación taxonómica.
+
+
+------------------------------------------------------------------------
+TEXTO E — Arquitectura multimodal (solo lo que dice el código)
+Estado: VERIFICADO
+------------------------------------------------------------------------
+
+El clasificador desplegado (“Fusión multimodal”) concatena embeddings de
+ResNet50 (ImageNet-1K v2) y EfficientNet-B0 (ImageNet-1K v1), ambos con
+extractor congelado, más cuatro variables de contexto (seno y coseno del
+mes; latitud/10; longitud/10, escaladas ×5 en la fusión). La cabeza es
+una regresión logística multinomial (StandardScaler + LogisticRegression
+con C = 0.5 y max_iter = 3000; pérdida log-loss de scikit-learn). Se
+compararon además ResNet50 solo, EfficientNet-B0 solo y un ensemble por
+promedio de probabilidades. Semilla 42; prueba del 20 % agrupada por
+observador; validación cruzada de cinco pliegues en el entrenamiento.
+No se afinó extremo a extremo la CNN; no se usó una pérdida contrastiva
+ni un mecanismo de atención entre modalidades.
+
+
+------------------------------------------------------------------------
+TEXTO F — Frase a RETIRAR o NO añadir
+Estado: NO VERIFICABLE / no inventar
+------------------------------------------------------------------------
+
+No añadir: latencias, usuarios concurrentes, ECE del clasificador de
+especies, IC bootstrap de Kappa/MCC (hasta ejecutar el script), ni que la
+evidencia CP ya está en el repositorio público.
+
+
+------------------------------------------------------------------------
+CÓDIGO — Exportar partición y bootstrap de Kappa/MCC (PENDIENTE DE SU EJECUCIÓN)
+------------------------------------------------------------------------
+
+# Guardar como scripts/exportar_particion_y_bootstrap.py y ejecutar en STREAMLIT/
+from pathlib import Path
+import json
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import StratifiedGroupKFold
+from sklearn.preprocessing import LabelEncoder
+from sklearn.metrics import cohen_kappa_score, matthews_corrcoef
+
+import config
+
+def species_level(s):
+    return s.str.split().str[:2].str.join(" ")
+
+df = pd.read_parquet(config.RAW_DIR / "observaciones_imagenes.parquet").reset_index(drop=True)
+df = df[df["latitude"].notna()].reset_index(drop=True)
+df["taxon_name"] = species_level(df["taxon_name"])
+y = LabelEncoder().fit_transform(df["taxon_name"])
+g = df["user_id"].astype(int).values
+tr, te = next(StratifiedGroupKFold(5, shuffle=True, random_state=42).split(df, y, g))
+part = df.loc[:, ["id", "user_id", "taxon_name"]].copy()
+part["split"] = "train"
+part.loc[te, "split"] = "test"
+part.to_csv(config.ARTIFACTS_DIR / "particion_especies_train_test.csv", index=False)
+
+pred = pd.read_parquet(config.ARTIFACTS_DIR / "especies_test_pred.parquet")
+yt, yp = pred["taxon_name"].to_numpy(), pred["pred"].to_numpy()
+rng = np.random.default_rng(42)
+kappas, mccs = [], []
+n = len(yt)
+for _ in range(2000):
+    idx = rng.integers(0, n, n)
+    kappas.append(cohen_kappa_score(yt[idx], yp[idx]))
+    mccs.append(matthews_corrcoef(yt[idx], yp[idx]))
+out = {
+    "kappa": float(cohen_kappa_score(yt, yp)),
+    "kappa_ci": [float(np.quantile(kappas, 0.025)), float(np.quantile(kappas, 0.975))],
+    "mcc": float(matthews_corrcoef(yt, yp)),
+    "mcc_ci": [float(np.quantile(mccs, 0.025)), float(np.quantile(mccs, 0.975))],
+}
+(config.ARTIFACTS_DIR / "kappa_mcc_bootstrap.json").write_text(
+    json.dumps(out, indent=2), encoding="utf-8")
+print(out)
+
+
+------------------------------------------------------------------------
+NOTA SOBRE LA NOTA 11.89 → 14
+------------------------------------------------------------------------
+
+NO VERIFICABLE todavía: falta el informe de revisión con las notas por
+criterio (FON/FOR) que sumaron 11.89/20. Sin esa rúbrica rellenada no se
+recalcula de forma trazable la nota “ya sustentada” frente a la
+“condicionada a ejecución pendiente”.
+
+Estimación cualitativa (NO es una nota oficial):
+  Ya sustentable con esta Etapa 1: fuga por usuario descartada; Tabla 15
+  aritméticamente coherente; métricas por especie disponibles; CP-01…06
+  con evidencia local; modelo de calidad documentado.
+  Condicionado a su ejecución: exportar partición CSV; bootstrap Kappa/MCC;
+  (opcional) reejecutar test guardando probs para ECE; publicar CP en GitHub;
+  adjuntar el informe FON/FOR original.
+
+
+================================================================================
+ESPERO SU CONFIRMACIÓN
+================================================================================
+Responda, por ejemplo:
+  “Confirmo Etapa 1; proceder Etapa 2”
+o indique correcciones al inventario / a los textos A–E.
+
+Archivos de apoyo generados junto a esta nota:
+  _verificacion_numeros.json
+  _verificar_evidencia.py
+  _extract_iv.txt  (extracto textual del Word IV)
+
+Fin de la Etapa 1.
+================================================================================

@@ -1,0 +1,498 @@
+================================================================================
+ETAPA 2 — CORRECCIONES LISTAS PARA PEGAR EN EL MANUSCRITO
+Manuscrito base: PJ14_ELVIS_STEVE_ORTIZ_CENTURION_ IV.docx
+Fecha: 2026-12-06
+Regla: nada inventado; cada bloque lleva estado VERIFICADO / PENDIENTE /
+       NO VERIFICABLE
+================================================================================
+
+Cómo usar este archivo
+----------------------
+Pegue cada TEXTO en la sección indicada del Word.
+Los CSV/JSON nuevos están en STREAMLIT/artifacts/:
+  particion_especies_train_test.csv
+  kappa_mcc_bootstrap.json
+  matriz_confusion_especies.csv
+  metricas_por_especie.csv
+
+
+================================================================================
+1. FUGA DE INFORMACIÓN
+Estado: VERIFICADO
+Ubicación: Sección 2.9.2 / 2.9.3 y cualquier párrafo que diga que «no puede
+descartarse fuga» o «partición por documentar».
+================================================================================
+
+TEXTO 1A — Sustituir el párrafo de partición / fuga
+---------------------------------------------------
+
+La partición del clasificador de especies se obtuvo con StratifiedGroupKFold
+(cinco pliegues equivalentes a un hold-out del 20 %, shuffle=True,
+random_state=42), de modo que ningún observador (user_id) aparece a la vez
+en entrenamiento y en prueba. La reconstrucción de ese corte sobre
+observaciones_imagenes.parquet produjo 1 249 imágenes de entrenamiento
+(382 observadores) y 288 de prueba (98 observadores), con cero observadores
+compartidos. Los identificadores de artifacts/especies_test_pred.parquet
+coinciden exactamente con el conjunto de prueba reconstruido. El archivo
+artifacts/particion_especies_train_test.csv exporta id, user_id, user_login,
+taxon_name y split para auditoría independiente. Por tanto, en esta
+evaluación no se observa fuga de información a nivel de observador. Queda
+fuera de este control la posible similitud visual entre fotografías distintas
+(casi duplicados), no medida con un índice de similitud de imagen.
+
+(b) Código: STREAMLIT/scripts/exportar_particion_y_bootstrap.py
+(c) Estado: VERIFICADO
+
+
+================================================================================
+2. CLASIFICADOR — Tabla 15, métricas por especie, matriz, IC
+Estado: VERIFICADO (excepto ECE del clasificador)
+Ubicación: Sección 3.5.1; Tabla 15; párrafo «Análisis de errores»
+================================================================================
+
+TEXTO 2A — Reemplazar Tabla 15 (ahora con IC de Kappa y MCC)
+------------------------------------------------------------
+
+Tabla 15. Métricas del clasificador de especies (fusión multimodal) sobre
+288 imágenes de prueba (20 especies; etiquetas de iNaturalist).
+
+Métrica            Valor   IC 95 %        Método
+Exactitud (Top-1)  0.851   0.805–0.887    Wilson (245/288)
+Macro-F1           0.844   0.782–0.883    Bootstrap (artefacto)
+Top-3              0.924   0.887–0.949    Wilson (266/288)
+Top-5              0.948   0.916–0.968    Wilson (273/288)
+Kappa de Cohen     0.842   0.798–0.883    Bootstrap 2000, semilla 42
+MCC                0.843   0.799–0.884    Bootstrap 2000, semilla 42
+
+Fuentes: artifacts/especies_resultados.json;
+artifacts/kappa_mcc_bootstrap.json; especies_test_pred.parquet.
+
+
+TEXTO 2B — Sustituir el párrafo que niega predicciones y matriz
+--------------------------------------------------------------
+(El IV dice que el artefacto no incluye predicciones individuales ni matriz.
+Eso ya no es cierto.)
+
+Las predicciones individuales del conjunto de prueba están en
+artifacts/especies_test_pred.parquet (id, taxon_name, pred, conf;
+n = 288). La matriz de confusión 20 × 20 y el informe por especie constan
+en artifacts/especies_resultados.json y se exportaron a
+matriz_confusion_especies.csv y metricas_por_especie.csv. Con esos
+archivos se confirman 245 aciertos de Top-1 (exactitud 0.851) y se puede
+inspeccionar el desempeño por clase. No se dispone del vector completo de
+probabilidades ni del top-5 por imagen; por ello no se calcula aquí el ECE
+ni la curva de fiabilidad del clasificador de especies. La calibración
+reportada más abajo corresponde al modelo de grado de investigación, no a
+este clasificador.
+
+
+TEXTO 2C — Tabla de métricas por especie (nueva tabla; numerar como Tabla 15b
+o insertar tras Tabla 15)
+----------------------------------------------------------------------------
+
+Especie                          Precision  Recall   F1     Soporte
+Apis mellifera                   1.000      1.000    1.000     11
+Argiope argentata                1.000      0.909    0.952     11
+Austrocylindropuntia subulata    0.938      1.000    0.968     15
+Cathartes aura                   1.000      0.846    0.917     13
+Columba livia                    0.727      0.615    0.667     13
+Columbina cruziana               0.769      0.769    0.769     13
+Coragyps atratus                 1.000      0.842    0.914     19
+Dives warczewiczi                0.941      0.889    0.914     18
+Larosterna inca                  0.933      0.824    0.875     17
+Larus belcheri                   0.900      0.947    0.923     19
+Mimus longicaudatus              0.625      1.000    0.769     10
+Nannopterum brasilianum          0.765      0.867    0.812     15
+Nycticorax nycticorax            0.933      0.875    0.903     16
+Passer domesticus                1.000      0.667    0.800      3
+Pyrocephalus rubinus             0.545      0.667    0.600      9
+Sicalis flaveola                 0.765      0.929    0.839     14
+Tyrannus melancholicus           0.850      0.895    0.872     19
+Zenaida auriculata               0.882      0.882    0.882     17
+Zenaida meloda                   0.769      0.714    0.741     14
+Zonotrichia capensis             0.800      0.727    0.762     22
+
+Suma de soportes = 288. Fuente: especies_resultados.json → report.
+Las clases con menor F1 en esta partición son Pyrocephalus rubinus (0.600;
+soporte 9), Columba livia (0.667; 13) y Zenaida meloda (0.741; 14). Passer
+domesticus tiene soporte 3; su F1 no debe interpretarse como estable.
+
+
+TEXTO 2D — Figura (matriz de confusión)
+---------------------------------------
+Use artifacts/matriz_confusion_especies.csv para generar la figura
+(mapa de calor 20 × 20, filas = especie real, columnas = predicha).
+Si el manuscrito numeraba «Figura 4» para esto, asigne ese número; si ya
+existe Figura 3 para métricas globales, numere como Figura 3b o Figura 4
+según la secuencia del Word y actualice las referencias cruzadas.
+Estado del CSV: VERIFICADO. Estado de la imagen en el Word: PENDIENTE DE
+QUE USTED INSERTE LA FIGURA.
+
+
+TEXTO 2E — Calibración del clasificador de especies
+---------------------------------------------------
+NO VERIFICABLE sin reejecutar la evaluación guardando el vector de
+probabilidades por imagen. Retire o mantenga la frase «calibración no
+evaluada» solo para el clasificador de especies. No atribuya al
+clasificador la calibración del modelo de calidad.
+
+
+(b) Código: scripts/exportar_particion_y_bootstrap.py;
+            scripts/exportar_matriz_confusion.py
+(c) Estado: VERIFICADO (ECE: NO VERIFICABLE)
+
+
+================================================================================
+3. MODELO DE GRADO DE INVESTIGACIÓN
+Estado: VERIFICADO
+Ubicación: Sección 3.5.2 (sustituir el párrafo que dice que no se documentan
+objetivo, predictores, umbral, matriz ni calibración)
+================================================================================
+
+TEXTO 3A — Subsección completa para pegar
+-----------------------------------------
+
+3.5.2. Modelo de grado de investigación
+
+El modelo de control de calidad estima la probabilidad de que una
+observación alcance el grado de investigación de iNaturalist. La variable
+objetivo es binaria: 1 si quality_grade == «research», 0 en caso contrario
+(core/features.py). Los predictores se construyen solo con información
+disponible al registrar la observación; se excluyen votos y acuerdos
+comunitarios posteriores (post_*).
+
+Predictores numéricos: precisión GPS (log), indicador de GPS ausente,
+ubicación oculta, cautivo/cultivado, presencia de hora, seno/coseno de hora
+y de mes, latitud, longitud, número de fotos y de sonidos, longitud de la
+descripción (log), número de etiquetas, megapíxeles (log), retraso en
+subir (log), experiencia del usuario (observaciones, identificaciones y
+especies en log), antigüedad de la cuenta (log), nivel taxonómico
+propuesto, ausencia de identificación propia y uso de sugerencia de visión.
+Predictores categóricos: aplicación (app), licencia y grupo taxonómico
+propuesto (owner_iconic).
+
+El conjunto tiene 14 400 observaciones (11 399 de entrenamiento; 3 001 de
+prueba; 2 966 usuarios; tasa Research Grade = 0.333). La partición de
+prueba usó StratifiedGroupKFold agrupada por user_id (semilla 42). El
+mejor modelo del artefacto es la regresión logística; el umbral de decisión
+es 0.415, elegido maximizando el F1 sobre predicciones fuera de fold (no
+se usó 0.5). En prueba: AUC = 0.922 (IC 95 % bootstrap: 0.913–0.931),
+exactitud = 0.835 (IC 95 % Wilson: 0.821–0.848), F1 = 0.749 (IC 95 %
+bootstrap: 0.728–0.771). La matriz de confusión del mejor modelo está en
+calidad_resultados.json («confusion»). La prueba de calibración de
+Spiegelhalter no rechazó la hipótesis de calibración (p ≈ 0.820); el
+artefacto incluye además los puntos de la curva de calibración
+(frac_pos, mean_pred). Estas cifras son offline y no son resultados de
+CP-01 a CP-06.
+
+
+TEXTO 3B — Corregir 3.5.3
+------------------------
+Sustituir «no se evaluó la calibración» por:
+
+Ambas evaluaciones se basan en etiquetas de iNaturalist y en conjuntos de
+prueba propios; no son resultados de los casos CP ni una validación
+taxonómica independiente. Atribuirlas al prototipo requiere confirmar que
+la versión de cada modelo evaluado es la integrada en la aplicación. La
+calibración se evaluó para el modelo de grado de investigación
+(Spiegelhalter; curva en el artefacto) y no para el clasificador de
+especies, al no disponerse del vector de probabilidades por imagen.
+
+(c) Estado: VERIFICADO
+
+
+================================================================================
+4. ARQUITECTURA MULTIMODAL Y TABLA 4
+Estado: VERIFICADO
+Ubicación: Sección 2.3 / Tabla 4; fila «Identificación asistida»
+================================================================================
+
+TEXTO 4A — Fila de Tabla 4 (reemplazar la de identificación asistida)
+--------------------------------------------------------------------
+
+Componente: Identificación asistida
+Tecnología: Fusión multimodal = embeddings ResNet50 (ImageNet-1K v2) +
+EfficientNet-B0 (ImageNet-1K v1), extractores congelados, más mes y
+coordenadas; cabeza LogisticRegression (C=0.5)
+Responsabilidad: Sugerencia taxonómica preliminar con probabilidad; no
+confirma identificaciones
+Estado y límite: Evaluado offline sobre 288 imágenes (Sección 3.5.1);
+sin validación por especialistas externos; sin ECE del clasificador
+
+
+TEXTO 4B — Párrafo técnico (pegar en 2.9.1 o tras Tabla 4)
+---------------------------------------------------------
+
+El clasificador desplegado concatena los embeddings de ResNet50 y
+EfficientNet-B0 con cuatro variables de contexto (seno y coseno del mes;
+latitud/10; longitud/10, escaladas ×5). La cabeza es una regresión
+logística multinomial (StandardScaler + LogisticRegression, C = 0.5,
+max_iter = 3000; pérdida log-loss de scikit-learn). Se compararon además
+ResNet50 solo, EfficientNet-B0 solo y un ensemble por promedio de
+probabilidades; el artefacto selecciona la fusión multimodal para
+despliegue. Semilla 42; prueba del 20 % agrupada por observador;
+validación cruzada de cinco pliegues en el entrenamiento. No se afinó
+extremo a extremo la CNN.
+
+Nota sobre Tabla 16: las filas «CNN preentrenada» no deben decir «No
+evaluada». ResNet50 y EfficientNet-B0 sí se evaluaron en el mismo
+artefacto (exactitudes de prueba 0.799 y 0.799 respectivamente en el JSON;
+la fusión multimodal fue la de mayor F1 macro). Corrija esas celdas a
+«Evaluada como línea base; inferior a la fusión en F1 macro» o retire la
+fila ambiguamente etiquetada.
+
+(c) Estado: VERIFICADO
+
+
+================================================================================
+5. REPRODUCIBILIDAD
+Estado: VERIFICADO (texto) / PENDIENTE (publicar en GitHub y Zenodo)
+================================================================================
+
+TEXTO 5A — README paso a paso (pegar como Anexo o actualizar README.md)
+----------------------------------------------------------------------
+
+# BioObserva IA — Reproducción de la evaluación
+
+## Requisitos
+- Python 3.10+
+- pip install -r requirements.txt
+- (Recomendado) pip freeze > requirements.lock tras instalar
+
+## Pasos
+1. python descargar_datos.py
+   Genera data/raw/observaciones_calidad.parquet (~14 400),
+   observaciones_imagenes.parquet (~1 537) y especies.csv.
+2. python entrenar_modelos.py
+   Entrena, evalúa y escribe models/*.joblib y artifacts/*.json.
+3. python scripts/exportar_particion_y_bootstrap.py
+   Exporta particion_especies_train_test.csv y kappa_mcc_bootstrap.json.
+4. python scripts/exportar_matriz_confusion.py
+5. python tests/ejecutar_cp.py
+   Ejecuta CP-01…CP-06 y escribe reports/evidencia_cp/.
+6. streamlit run app.py
+
+## Semilla y diseño
+SEED=42, TEST_SIZE=0.2, CV_FOLDS=5, N_BOOT=2000 (config.py).
+Particiones con StratifiedGroupKFold por user_id.
+
+## Licencias de datos
+Observaciones y fotos de iNaturalist (Perú, 2023-2024) con licencias
+Creative Commons elegidas por cada autor. Citar: iNaturalist contributors
+(2024), https://www.inaturalist.org. No redistribuir fotos sin revisar la
+licencia de cada registro.
+
+
+TEXTO 5B — Estructura de release GitHub + Zenodo
+------------------------------------------------
+
+Repositorio (ya existe): https://github.com/ElvisOrtiz200/biodiversity
+
+Incluir en el próximo commit/release:
+  tests/ejecutar_cp.py
+  reports/evidencia_cp/
+  reports/Ejecucion_Casos_Prueba_CP01_CP06.txt
+  docs/entorno_tecnologico.md
+  scripts/exportar_*.py
+  artifacts/particion_especies_train_test.csv
+  artifacts/kappa_mcc_bootstrap.json
+  artifacts/matriz_confusion_especies.csv
+  artifacts/metricas_por_especie.csv
+  (opcional) requirements.lock vía pip freeze
+
+Zenodo (cuando publique el release):
+  - Tag v1.0.0 del repositorio (DOI automático de Zenodo)
+  - Depositar además, si las licencias lo permiten: parquet de calidad,
+    parquet de imágenes (o lista de IDs + URLs), especies_resultados.json,
+    calidad_resultados.json
+  - README de datos con place_id 7513, periodo 2023-01-01 a 2024-12-31
+
+Hasta que esos archivos estén en el commit público, el manuscrito debe
+seguir diciendo que la evidencia CP es local.
+
+(c) Estado: texto VERIFICADO; publicación PENDIENTE DE SU EJECUCIÓN
+
+
+================================================================================
+6. PRUEBAS FUNCIONALES Y DE RENDIMIENTO
+Estado: protocolo VERIFICADO como propuesta; valores NO VERIFICABLES
+Ubicación: Sección 3.7 / Tabla 17 (el IV ya tiene protocolo vacío: mantener)
+================================================================================
+
+TEXTO 6A — Casos funcionales adicionales (propuestos; no ejecutados)
+-------------------------------------------------------------------
+
+ID      Condición                              Esperado
+CP-07   Imagen borrosa / baja resolución       Sugerencia con baja confianza
+                                               o alerta; estado Pendiente
+CP-08   Especie fuera del catálogo de 20       Fuera de catálogo / revisión
+CP-09   Misma foto, coords típicas vs atípicas Diferencia en geo_percentil
+                                               y prioridad
+CP-10   Validador rechaza con justificación    Estado Rechazada; bitácora
+CP-11   Entrada por API sin token / rol        401/403 (si se prueba backend)
+CP-12   Dos validadores distintos              Trazabilidad de ambos actores
+
+Estos casos están PROPUESTOS. No invente resultados.
+
+
+TEXTO 6B — Tabla de rendimiento (vacía; no rellenar con cifras inventadas)
+-------------------------------------------------------------------------
+
+Parámetro                         Valor medido
+Latencia p50 inferencia (ms)      —
+Latencia p95 inferencia (ms)      —
+Latencia p50 registro completo    —
+Usuarios concurrentes (escritura) —
+Tasa de error HTTP 5xx            —
+Entorno (CPU/RAM/SO)              —
+Fecha de medición                 —
+
+Si no se miden, deje la sección como en el IV: «no se reportan resultados
+de rendimiento porque no se han medido».
+
+(c) Estado: NO VERIFICABLE (valores); protocolo listo
+
+
+================================================================================
+7. NOVEDAD Y ESTADO DEL ARTE
+Estado: VERIFICADO como matriz documental (no prueba de software)
+================================================================================
+
+TEXTO 7A — Matriz comparativa ampliada (pegar tras Tabla 1 o como Tabla 1b)
+--------------------------------------------------------------------------
+
+Dimensión                 iNaturalist              eBird                    Este prototipo
+Alcance                   Multi-taxón, global      Aves, global             Demostrativo, académico
+Captura                   App + web                App + web                Streamlit local
+Validación estructural    Sí (fecha, geo, media)   Sí (filtros)             Sí (CP-01…03)
+Validación contextual     Consenso / DQA           Filtros regionales       Percentil geo + prioridad (CP-04)
+Identificación asistida   Modelo propio / CV       Menos central            Fusión multimodal offline
+Confirmación final        Comunidad                Revisores regionales     Humano (CP-05/06); no auto-IA
+Trazabilidad de decisión  Identificaciones/votos   Flujo de revisión        Campos validador/fecha/comentario
+Interoperabilidad DwC     Exportaciones maduras    eBird → DwC              Solo propuesta futura
+Despliegue bajo umbral    Plataforma consolidada   Plataforma consolidada   Objetivo del diseño DSR
+Evidencia en este estudio Documentación oficial    Documentación oficial    CP locales + offline iNat
+
+Vacío de ingeniería concreto: no la inexistencia de calidad en plataformas
+consolidadas, sino un artefacto académico de bajo umbral que articula
+captura, reglas estructurales/contextuales, cola de revisión humana y
+trazabilidad, con evidencia funcional local y evaluaciones offline
+separadas. Decisiones transferibles: (1) la IA no escribe el estado final;
+(2) partición por observador; (3) umbral de confianza y alerta geográfica
+como señales de cola, no como veredicto; (4) separación explícita de
+fuentes de evidencia (software ≠ modelos ≠ utilidad de usuario).
+
+(c) Estado: VERIFICADO como síntesis documental; no es benchmark empírico
+
+
+================================================================================
+8. DISCUSIÓN
+Estado: VERIFICADO (redacción; no añade métricas nuevas)
+Ubicación: Sección 4 — insertar o reforzar estos párrafos
+================================================================================
+
+TEXTO 8A — Circularidad, sesgos y separación de evidencias
+---------------------------------------------------------
+
+Las etiquetas de especie y de grado de investigación proceden de
+iNaturalist. Entrenar y evaluar contra esas etiquetas implica un riesgo de
+circularidad: el modelo puede aproximar el proceso de la plataforma de
+origen más que una verdad taxonómica independiente. Los sesgos de
+participación (quién observa, dónde y qué fotografía) condicionan tanto el
+entrenamiento como la prueba; un F1 alto en 20 especies frecuentes de Perú
+no se generaliza a taxones raros ni a otras regiones. El desempeño offline
+(exactitud 0.851; AUC 0.922) justifica usar las salidas como sugerencias
+ordenadas y como señales de prioridad, no como identificaciones
+confirmadas. Los casos CP-01 a CP-06 demuestran reglas del prototipo en
+escenarios puntuales; no miden la exactitud del modelo ni la utilidad para
+usuarios reales. Confundir estas tres capas —evaluación del software,
+evaluación de modelos y evaluación de utilidad— invalidaría las
+conclusiones.
+
+
+TEXTO 8B — Implicación práctica de Top-3 / Top-5
+-----------------------------------------------
+
+Con Top-3 = 0.924 y Top-5 = 0.948 en la partición de 288 imágenes, presentar
+varias candidatas es coherente con el diseño de revisión humana. Ese patrón
+no demuestra, por sí solo, que los revisores acierten más; haría falta un
+estudio con usuarios. Las clases con F1 más bajo (p. ej. Pyrocephalus
+rubinus, Columba livia) deberían priorizarse en una validación experta
+futura.
+
+(c) Estado: VERIFICADO
+
+
+================================================================================
+9. LIMPIEZA EDITORIAL
+Estado: VERIFICADO / acciones puntuales
+================================================================================
+
+Acciones
+--------
+1. Eliminar o actualizar frases del IV que digan que no hay predicciones
+   individuales, matriz de confusión, predictores, umbral o calibración del
+   modelo de calidad: ya no son ciertas (Textos 2B y 3A).
+2. Actualizar Tabla 15 con IC de Kappa y MCC (Texto 2A).
+3. Corregir Tabla 16: ResNet50 y EfficientNet-B0 sí se evaluaron.
+4. Actualizar Tabla 4 fila de identificación asistida (Texto 4A).
+5. Mantener la ausencia de marcadores [[COMPLETAR]]/[[CONFIRMAR]] (versión IV
+   ya no los tiene).
+6. No reintroducir un anexo de «control editorial».
+7. Unificar: cuatro fuentes de evidencia (diseño; escenario 100; CP; offline).
+8. Tras publicar en GitHub, actualizar el párrafo de disponibilidad de
+   evidencia CP.
+9. Citas: no se auditó aquí cada DOI; marque «verificar DOI» solo si edita
+   bibliografía nueva. No se añadieron referencias inventadas en esta Etapa 2.
+
+(c) Estado: lista de acciones VERIFICADA; ejecución en el .docx = usted
+
+
+================================================================================
+ARCHIVOS NUEVOS GENERADOS EN ESTA ETAPA 2
+================================================================================
+
+STREAMLIT/artifacts/particion_especies_train_test.csv
+STREAMLIT/artifacts/kappa_mcc_bootstrap.json
+STREAMLIT/artifacts/matriz_confusion_especies.csv
+STREAMLIT/artifacts/metricas_por_especie.csv
+STREAMLIT/scripts/exportar_particion_y_bootstrap.py
+STREAMLIT/scripts/exportar_matriz_confusion.py
+
+
+================================================================================
+RECALCULO ORIENTATIVO DE LA NOTA (rúbrica del PROMPT MAESTRO)
+================================================================================
+
+NO VERIFICABLE como nota oficial: no se adjuntó el informe FON/FOR que
+fijó 11.89/20 con notas por criterio. Lo siguiente es una estimación
+separada, no un acta de revisor.
+
+Criterio (peso)                         Antes (est.)  Ya sustentada  Condicionada
+Novedad (15 %)                          baja-media    +1 a +2 pts    publicar CP
+Relevancia (10 %)                       media         sin cambio     —
+Estado del arte (10 %)                  media         +0.5 (matriz)  —
+Rigor metodológico (15 %)               débil (fuga)  +2 (fuga=0)    —
+Reproducibilidad (10 %)                 débil         +1 (artefactos) +1 si GitHub/Zenodo
+Análisis estadístico (15 %)             incompleto    +2 (Tabla 15+
+                                                      por clase+IC κ/MCC)  +0.5 si ECE
+Discusión/límites (10 %)                media         +1             —
+Forma: estructura/redacción/tablas/
+referencias (15 %)                      media         +0.5           limpia Word
+
+Nota «ya sustentada» (estimación): ≈ 14.0–14.5 / 20
+Nota «condicionada» (si publica CP, lockfile, figura de matriz en Word
+y opcionalmente ECE): ≈ 15.0–15.5 / 20
+
+Condiciones mínimas para sostener ≥ 14:
+  [x] Descartar fuga por observador con evidencia
+  [x] Completar Tabla 15 (incl. IC κ/MCC)
+  [x] Reportar métricas por especie / matriz disponible
+  [x] Documentar objetivo, predictores, umbral y calibración de calidad
+  [ ] Pegar estos textos en el .docx y corregir frases obsoletas del IV
+  [ ] Commit de evidencia CP + scripts al repositorio público
+
+================================================================================
+Fin de la Etapa 2. Pegue los TEXTOS 1–8 en el Word y genere la figura de
+la matriz desde matriz_confusion_especies.csv.
+================================================================================

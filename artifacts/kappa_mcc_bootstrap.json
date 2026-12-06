@@ -1,0 +1,19 @@
+{
+  "n": 288,
+  "n_boot": 2000,
+  "seed": 42,
+  "kappa": 0.8422098771724174,
+  "kappa_ci_low": 0.7975460122699386,
+  "kappa_ci_high": 0.882596923806748,
+  "mcc": 0.8426715626820457,
+  "mcc_ci_low": 0.798695186188817,
+  "mcc_ci_high": 0.8835057658200726,
+  "fuga": {
+    "n_train": 1249,
+    "n_test": 288,
+    "n_users_train": 382,
+    "n_users_test": 98,
+    "usuarios_solapados": 0
+  },
+  "particion_csv": "E:\\MAESTRIA UNT\\CICLO II\\SANTOS\\biodiversity-platform\\STREAMLIT\\artifacts\\particion_especies_train_test.csv"
+}

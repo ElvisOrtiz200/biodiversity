@@ -1,0 +1,41 @@
+{
+  "fecha": "2026-12-06T18:21:07",
+  "sistema": "Windows-10-10.0.19045-SP0",
+  "procesador": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+  "python": "3.10.0",
+  "dispositivo": "CPU",
+  "n_warmup": 2,
+  "n_runs": 20,
+  "operacion": "Engine.assess (clasificación + calidad + geo + alertas)",
+  "latencia_ms": {
+    "min": 295.1565000694245,
+    "p50": 318.00915009807795,
+    "p90": 411.9391198968515,
+    "p95": 419.8199500562623,
+    "max": 443.6621000058949,
+    "media": 333.82262501399964
+  },
+  "valores_ms": [
+    329.53,
+    316.57,
+    411.2,
+    313.43,
+    310.73,
+    418.57,
+    300.27,
+    313.42,
+    443.66,
+    319.6,
+    318.78,
+    362.9,
+    317.23,
+    321.86,
+    304.82,
+    314.62,
+    304.61,
+    295.16,
+    320.28,
+    339.2
+  ],
+  "nota": "Medición local de una sola máquina, sin concurrencia. No es una prueba de carga ni de escalabilidad."
+}
