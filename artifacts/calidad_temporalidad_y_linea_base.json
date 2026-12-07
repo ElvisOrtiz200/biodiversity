@@ -1,0 +1,247 @@
+{
+  "n_train": 11399,
+  "n_test": 3001,
+  "n_usuarios_test": 624,
+  "descarga": {
+    "source": "iNaturalist API v1 (https://api.inaturalist.org/v1)",
+    "place": "Perú (place_id=7513)",
+    "period": "2023-01-01 a 2024-12-31",
+    "license": "Observaciones y fotos con licencias Creative Commons elegidas por cada autor",
+    "citation": "iNaturalist contributors, iNaturalist (2024). https://www.inaturalist.org",
+    "image_dataset": {
+      "n": 1537,
+      "n_species": 25,
+      "downloaded_at": "2026-11-15T17:19:15.078902+00:00"
+    },
+    "quality_dataset": {
+      "n": 14400,
+      "downloaded_at": "2026-11-15T17:06:46.004604+00:00"
+    }
+  },
+  "rango_created_at": {
+    "created_at_min": "2023-01-01 19:21:15+00:00",
+    "created_at_max": "2026-11-14 15:29:12+00:00"
+  },
+  "verificacion_auc_publicado": {
+    "recalculado": 0.9220033027731905,
+    "publicado": 0.9220033027731905
+  },
+  "seleccion_por_cv_auc": {
+    "Regresión logística": {
+      "cv_auc_media": 0.9025233420390748,
+      "test_auc": 0.9220033027731905
+    },
+    "XGBoost": {
+      "cv_auc_media": 0.9053020784796798,
+      "test_auc": 0.9212428366576763
+    },
+    "Random Forest": {
+      "cv_auc_media": 0.902484128302721,
+      "test_auc": 0.918585346661766
+    },
+    "HistGradientBoosting": {
+      "cv_auc_media": 0.9011743102301841,
+      "test_auc": 0.9181572285695059
+    }
+  },
+  "inventario_predictores": [
+    {
+      "predictor": "Precisión GPS; ubicación oculta; latitud; longitud",
+      "campo_api": "positional_accuracy, geoprivacy, obscured, geojson",
+      "disponible_al_registrar": "Al registrar; editable",
+      "valor_usado": "Valor en la fecha de descarga"
+    },
+    {
+      "predictor": "Cautivo/cultivado",
+      "campo_api": "captive",
+      "disponible_al_registrar": "Al registrar; puede cambiar por votos de la comunidad",
+      "valor_usado": "Valor en la fecha de descarga"
+    },
+    {
+      "predictor": "Hora y mes de la observación",
+      "campo_api": "time_observed_at, observed_on",
+      "disponible_al_registrar": "Al registrar",
+      "valor_usado": "Fecha del evento"
+    },
+    {
+      "predictor": "Retraso en subir",
+      "campo_api": "created_at − observed_on",
+      "disponible_al_registrar": "Al registrar",
+      "valor_usado": "Inmutable (created_at)"
+    },
+    {
+      "predictor": "N.º de fotos y sonidos; descripción; etiquetas; megapíxeles",
+      "campo_api": "photos, sounds, description, tags",
+      "disponible_al_registrar": "Al registrar; editable",
+      "valor_usado": "Valor en la fecha de descarga"
+    },
+    {
+      "predictor": "Licencia",
+      "campo_api": "license_code",
+      "disponible_al_registrar": "Al registrar; editable",
+      "valor_usado": "Valor en la fecha de descarga"
+    },
+    {
+      "predictor": "Aplicación",
+      "campo_api": "oauth_application_id",
+      "disponible_al_registrar": "Al registrar",
+      "valor_usado": "Inmutable"
+    },
+    {
+      "predictor": "Antigüedad de la cuenta",
+      "campo_api": "created_at − user.created_at",
+      "disponible_al_registrar": "Al registrar",
+      "valor_usado": "Reconstruida a la fecha de registro"
+    },
+    {
+      "predictor": "Experiencia: observaciones, identificaciones y especies",
+      "campo_api": "user.observations_count, identifications_count, species_count",
+      "disponible_al_registrar": "No: perfil actual",
+      "valor_usado": "Valor en la fecha de descarga (posterior)"
+    },
+    {
+      "predictor": "Identificación del autor (nivel, grupo, uso de visión, sin identificación)",
+      "campo_api": "primera identificación propia (own_observation)",
+      "disponible_al_registrar": "Normalmente al registrar",
+      "valor_usado": "Primera identificación propia; su fecha no se conservó"
+    }
+  ],
+  "metricas": [
+    {
+      "modelo": "A. Completo (publicado)",
+      "umbral": 0.4149203738687868,
+      "cv_auc_media": 0.9021869990322113,
+      "cv_auc_sd": 0.008580926788340161,
+      "accuracy": 0.8347217594135288,
+      "accuracy_ci_low": 0.8136018770162182,
+      "accuracy_ci_high": 0.8552113631774686,
+      "precision": 0.7108549471661864,
+      "precision_ci_low": 0.6682432413993851,
+      "precision_ci_high": 0.7487965103936784,
+      "recall_sensibilidad": 0.7914438502673797,
+      "recall_sensibilidad_ci_low": 0.7358968462549278,
+      "recall_sensibilidad_ci_high": 0.8397320691206707,
+      "especificidad": 0.8543078412391094,
+      "especificidad_ci_low": 0.8209958302997339,
+      "especificidad_ci_high": 0.8823812930185687,
+      "f1": 0.7489878542510121,
+      "f1_ci_low": 0.7120331191946324,
+      "f1_ci_high": 0.7819979613873455,
+      "auc": 0.9220033027731905,
+      "auc_ci_low": 0.9042771786749828,
+      "auc_ci_high": 0.936605777183006
+    },
+    {
+      "modelo": "B. Sin conteos actuales del perfil",
+      "umbral": 0.4077769010056938,
+      "cv_auc_media": 0.9018489047789103,
+      "cv_auc_sd": 0.008657882229053901,
+      "accuracy": 0.8327224258580473,
+      "accuracy_ci_low": 0.8116379594231069,
+      "accuracy_ci_high": 0.8525643139841689,
+      "precision": 0.704438149197356,
+      "precision_ci_low": 0.6613862812911726,
+      "precision_ci_high": 0.7436167558786753,
+      "recall_sensibilidad": 0.7978609625668449,
+      "recall_sensibilidad_ci_low": 0.7427577165936151,
+      "recall_sensibilidad_ci_high": 0.8449645410135989,
+      "especificidad": 0.8484995159728945,
+      "especificidad_ci_low": 0.8158822378373638,
+      "especificidad_ci_high": 0.8756690780227612,
+      "f1": 0.7482447342026078,
+      "f1_ci_low": 0.7118820761561028,
+      "f1_ci_high": 0.7807168288249012,
+      "auc": 0.9210362839142522,
+      "auc_ci_low": 0.9034064371929843,
+      "auc_ci_high": 0.9353417134530236
+    },
+    {
+      "modelo": "C. Sin perfil actual ni atributos editables",
+      "umbral": 0.4082329777425417,
+      "cv_auc_media": 0.9025728462875217,
+      "cv_auc_sd": 0.008625026929737392,
+      "accuracy": 0.8320559813395535,
+      "accuracy_ci_low": 0.8103435227391349,
+      "accuracy_ci_high": 0.8524024606899069,
+      "precision": 0.7034938621340887,
+      "precision_ci_low": 0.6597935012714359,
+      "precision_ci_high": 0.743282845713008,
+      "recall_sensibilidad": 0.7967914438502673,
+      "recall_sensibilidad_ci_low": 0.7477053502529366,
+      "recall_sensibilidad_ci_high": 0.8396175333633843,
+      "especificidad": 0.8480154888673765,
+      "especificidad_ci_low": 0.8172034463305811,
+      "especificidad_ci_high": 0.8738087280366692,
+      "f1": 0.7472417251755266,
+      "f1_ci_low": 0.7123794090273593,
+      "f1_ci_high": 0.7798054107456314,
+      "auc": 0.9216209990112387,
+      "auc_ci_low": 0.9048586097874483,
+      "auc_ci_high": 0.9357734625066669
+    },
+    {
+      "modelo": "D. Reglas DQA (verificable + propuesta a nivel de especie)",
+      "umbral": null,
+      "cv_auc_media": null,
+      "cv_auc_sd": null,
+      "accuracy": 0.8383872042652449,
+      "accuracy_ci_low": 0.8153131993098998,
+      "accuracy_ci_high": 0.8590496829695267,
+      "precision": 0.7533783783783784,
+      "precision_ci_low": 0.7047060276679842,
+      "precision_ci_high": 0.793226509282308,
+      "recall_sensibilidad": 0.7155080213903743,
+      "recall_sensibilidad_ci_low": 0.6615455469032159,
+      "recall_sensibilidad_ci_high": 0.766904680675462,
+      "especificidad": 0.8939980638915779,
+      "especificidad_ci_low": 0.8644251224399767,
+      "especificidad_ci_high": 0.9165575884878819,
+      "f1": 0.7339550191991223,
+      "f1_ci_low": 0.693560994318143,
+      "f1_ci_high": 0.7686281826163301
+    }
+  ],
+  "comparaciones": [
+    {
+      "a": "A. Completo (publicado)",
+      "b": "B. Sin conteos actuales del perfil",
+      "diff_f1": 0.0007431200484042666,
+      "diff_f1_ci": [
+        -0.00399404390965265,
+        0.005370377958356114
+      ],
+      "diff_auc": 0.000967018858938351,
+      "diff_auc_ci": [
+        -3.875331065189002e-05,
+        0.001900346569025501
+      ],
+      "mcnemar_p_exacto": 0.32693958282470703
+    },
+    {
+      "a": "A. Completo (publicado)",
+      "b": "C. Sin perfil actual ni atributos editables",
+      "diff_f1": 0.0017461290754855474,
+      "diff_f1_ci": [
+        -0.004824404314099642,
+        0.008174862830054799
+      ],
+      "diff_auc": 0.0003823037619518077,
+      "diff_auc_ci": [
+        -0.002667182458396697,
+        0.0028235999126689604
+      ],
+      "mcnemar_p_exacto": 0.3817327947933377
+    },
+    {
+      "a": "A. Completo (publicado)",
+      "b": "D. Reglas DQA (verificable + propuesta a nivel de especie)",
+      "diff_f1": 0.015032835051889792,
+      "diff_f1_ci": [
+        -0.0013122317428444661,
+        0.032568506383514786
+      ],
+      "mcnemar_p_exacto": 0.4784912009825483
+    }
+  ],
+  "metodo_ic": "Bootstrap por clúster: se remuestrean usuarios del conjunto de prueba (2000 réplicas, semilla 42)."
+}

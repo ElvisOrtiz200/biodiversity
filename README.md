@@ -13,7 +13,7 @@ pip install -r requirements.txt
 ## Ejecución (3 pasos)
 
 ```powershell
-python descargar_datos.py     # 1. descarga ~14 400 observaciones y ~1 300 fotos (5-8 min)
+python descargar_datos.py     # 1. descarga ~14 400 observaciones y ~1 500 fotos (5-8 min)
 python entrenar_modelos.py    # 2. entrena, evalúa y guarda modelos y pruebas (5-15 min, CPU)
 streamlit run app.py          # 3. abre http://localhost:8501
 ```
@@ -42,9 +42,32 @@ Pruebas unitarias del módulo estadístico: `python -m pytest tests -q`.
 
 ## Flujo de la demo
 
-1. **Registrar observación**: suba una foto o pulse *Cargar foto de ejemplo aleatoria*, que toma una foto del test con observadores no vistos. La IA devuelve el top-5 de especies, la probabilidad de alcanzar grado de investigación, la plausibilidad geográfica, alertas y una prioridad.
-2. **Validación experta**: la cola aparece ordenada por prioridad IA y el experto valida o rechaza. La pestaña de acuerdo muestra el κ de Cohen entre la IA y el experto.
+1. **Registrar observación**: suba una foto o pulse *Cargar foto de ejemplo aleatoria*, que toma una foto del test con observadores no vistos. La IA devuelve el top-5 de especies, la probabilidad de alcanzar grado de investigación, la plausibilidad geográfica, alertas y una prioridad. La sugerencia nunca se confirma automáticamente.
+2. **Revisión humana (flujo demostrativo)**: la cola aparece ordenada por prioridad IA y la persona revisora valida o rechaza; la decisión queda registrada con actor, fecha y comentario. La pestaña de acuerdo calcula el κ de Cohen entre la IA y las decisiones registradas en la base local. Los casos de la evaluación del artículo (CP-01 a CP-06) usan un actor de prueba creado por el script (`experto_unt_cp06`) y **no constituyen validación por especialistas externos**; las métricas de los modelos miden concordancia con etiquetas de iNaturalist, no exactitud taxonómica verificada.
 3. **Clasificación de especies**, **Control de calidad** y **Pruebas estadísticas**: muestran los resultados reales obtenidos con el test.
 4. **Reportes**: genera y descarga un **Excel** (varias hojas) y un **PDF** ejecutivo con métricas, pruebas y observaciones.
 
-Datos: iNaturalist contributors (2024), https://www.inaturalist.org. Las fotos conservan su licencia CC y su autoría.
+## Reproducibilidad del artículo
+
+La versión citada en el manuscrito es la etiqueta `v1.0-articulo`.
+
+```powershell
+pip install -r requirements.lock                     # entorno exacto de medición
+python descargar_datos.py
+python entrenar_modelos.py
+python scripts/comparacion_pareada_modelos.py        # variantes, comparación pareada y calibración
+python scripts/ablacion_contexto_aislado.py          # aporte aislado del contexto
+python scripts/bootstrap_por_observador.py           # IC por clúster (observador)
+python scripts/calidad_temporalidad_y_linea_base.py  # sensibilidad temporal y línea base de reglas
+python scripts/analisis_ablacion_duplicados.py       # casi-duplicados entre entrenamiento y prueba
+python scripts/medir_latencia.py; python scripts/medir_concurrencia.py
+python tests/ejecutar_cp.py                          # casos funcionales CP-01 a CP-06
+```
+
+`data/procedencia/` contiene los parámetros exactos de las consultas a iNaturalist, los identificadores de ambos conjuntos con su partición y licencia, y los SHA-256 de entradas, modelos y artefactos. Como iNaturalist puede modificar o retirar registros, una descarga posterior puede diferir; los hashes permiten comprobar si los datos coinciden con los del artículo.
+
+Alcance: el repositorio contiene el componente Streamlit evaluado en el artículo. El backend FastAPI y el frontend descritos en el manuscrito no forman parte de este repositorio ni de la evaluación.
+
+## Licencia y datos
+
+Código bajo licencia MIT (`LICENSE`). Datos: iNaturalist contributors (2024), https://www.inaturalist.org. Las fotos y observaciones conservan la licencia elegida por cada autor y no se redistribuyen en este repositorio.

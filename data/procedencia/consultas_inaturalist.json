@@ -1,0 +1,82 @@
+{
+  "api": "https://api.inaturalist.org/v1",
+  "user_agent": "BioObserva-UNT-academic/1.0 (proyecto academico de maestria)",
+  "fechas_descarga": {
+    "calidad": "2026-11-15T17:06:46.004604+00:00",
+    "imagenes": "2026-11-15T17:19:15.078902+00:00"
+  },
+  "conjunto_calidad": {
+    "endpoint": "GET /observations",
+    "parametros": {
+      "place_id": 7513,
+      "photos": "true",
+      "per_page": 200,
+      "order_by": "random",
+      "d1/d2": "primer y último día de cada mes entre 2023-01 y 2024-12",
+      "quality_grade": [
+        "research",
+        "needs_id",
+        "casual"
+      ]
+    },
+    "diseno": "Muestreo estratificado: 200 observaciones aleatorias por mes y por grado (24 × 3 × 200). La proporción de grado de investigación (1/3) es fijada por el diseño, no la prevalencia real.",
+    "conteos": {
+      "descargadas": 14400,
+      "tras_quitar_user_id_nulo": 14400,
+      "train": 11399,
+      "test": 3001,
+      "usuarios": 2966,
+      "por_grado": {
+        "research": 4800,
+        "needs_id": 4800,
+        "casual": 4800
+      }
+    },
+    "nota_licencias": "Solo se usan metadatos (no imágenes); license_code nulo indica que el autor no eligió licencia CC para la observación."
+  },
+  "conjunto_imagenes": {
+    "endpoint_especies": "GET /observations/species_counts",
+    "parametros_especies": {
+      "place_id": 7513,
+      "quality_grade": "research",
+      "photos": "true",
+      "d1": "2023-01-01",
+      "d2": "2024-12-31",
+      "per_page": 20
+    },
+    "endpoint_observaciones": "GET /observations",
+    "parametros_observaciones": {
+      "place_id": 7513,
+      "taxon_id": "cada una de las 20 especies",
+      "quality_grade": "research",
+      "photos": "true",
+      "d1": "2023-01-01",
+      "d2": "2024-12-31",
+      "per_page": 200,
+      "order_by": "random"
+    },
+    "filtros": [
+      "foto con licencia CC (cc-by, cc-by-nc, cc-by-nc-nd, cc-by-nc-sa, cc-by-nd, cc-by-sa, cc0)",
+      "máximo 5 observaciones por observador y especie",
+      "máximo 80 observaciones por especie",
+      "descarga de imagen correcta (tamaño medium, lado máximo 384 px)",
+      "subespecies agrupadas en la especie (primeras dos palabras del nombre)",
+      "coordenadas no nulas"
+    ],
+    "conteos": {
+      "imagenes": 1537,
+      "taxon_id_distintos": 25,
+      "especies": 20,
+      "observadores": 480,
+      "licencias_foto": {
+        "cc-by-nc": 1064,
+        "cc-by": 379,
+        "cc0": 49,
+        "cc-by-nc-sa": 19,
+        "cc-by-nc-nd": 18,
+        "cc-by-sa": 8
+      }
+    },
+    "particion": "artifacts/particion_especies_train_test.csv"
+  }
+}

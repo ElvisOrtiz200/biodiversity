@@ -12,7 +12,7 @@ from core.stats_tests import wilson_ci
 from core.ui import get_engine, sidebar_footer
 
 sidebar_footer()
-st.title("✅ Validación experta")
+st.title("✅ Revisión humana")
 st.caption("Cola ordenada por la prioridad calculada por la IA. La decisión final es siempre humana.")
 
 engine = get_engine()

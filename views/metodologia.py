@@ -55,7 +55,7 @@ La IA no cambia el estado de una observación: solo la persona validadora lo hac
   en las sugerencias aceptadas.
 
 ### 6. Despliegue
-Aplicación Streamlit con base SQLite local: registro ciudadano → motor de IA → cola priorizada → validación experta,
+Aplicación Streamlit con base SQLite local: registro ciudadano → motor de IA → cola priorizada → revisión humana,
 con medición del acuerdo IA–experto (κ de Cohen) sobre las decisiones reales de la plataforma.
 
 ### Limitaciones

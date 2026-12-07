@@ -12,7 +12,7 @@ from core.ui import get_engine, load_images_raw, require, sidebar_footer
 
 sidebar_footer()
 st.title("📸 Registrar observación")
-st.caption("El motor de IA analiza la observación al instante y la envía a la cola de validación experta.")
+st.caption("El motor de IA analiza la observación al instante y la envía a la cola de revisión humana.")
 
 engine = get_engine()
 require(engine, "el motor de IA entrenado")
@@ -131,7 +131,7 @@ with col_res:
             "ia_similitud": r["similarity"], "ia_alertas": r["alerts"], "ia_prioridad": r["priority"],
             "ia_recomendacion": r["recommendation"],
         })
-        st.success(f"Observación #{oid} registrada con estado **Pendiente** de validación experta.")
+        st.success(f"Observación #{oid} registrada con estado **Pendiente** de revisión humana.")
 
         g = engine.species["geo"].get(prop or r["species"])
         ref = iraw[iraw["taxon_name"] == (prop or r["species"])][["latitude", "longitude"]]

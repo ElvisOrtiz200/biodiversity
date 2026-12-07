@@ -10,7 +10,7 @@ pages = {
     "Plataforma": [
         st.Page("views/inicio.py", title="Inicio", icon=":material/home:", default=True),
         st.Page("views/registrar.py", title="Registrar observación", icon=":material/add_a_photo:"),
-        st.Page("views/validacion.py", title="Validación experta", icon=":material/fact_check:"),
+        st.Page("views/validacion.py", title="Revisión humana", icon=":material/fact_check:"),
         st.Page("views/exploracion.py", title="Exploración de datos", icon=":material/map:"),
         st.Page("views/reportes.py", title="Reportes", icon=":material/description:"),
     ],
